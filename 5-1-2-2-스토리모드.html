@@ -9180,7 +9180,7 @@ const EX = (() => {
     const r = g.getBoundingClientRect(), gh = g.cloneNode(true); gh.classList.add('mpdghost'); gh.style.width = r.width + 'px'; gh.style.height = r.height + 'px'; gh.style.left = r.left + 'px'; gh.style.top = r.top + 'px'; document.body.appendChild(gh);
     D = { g, gh, x0: e.clientX, y0: e.clientY, l0: r.left, t0: r.top, id: e.pointerId, moved: false, hov: null }; g.classList.add('mpdlift'); try { document.body.setPointerCapture(e.pointerId); } catch (x) {} document.body.classList.add('mpddrag'); try { Sound.click(); } catch (x) {} }, true);
   document.addEventListener('pointermove', e => { if (!D || e.pointerId !== D.id) return; e.preventDefault(); const dx = e.clientX - D.x0, dy = e.clientY - D.y0; if (Math.hypot(dx, dy) > 6) D.moved = true;
-    D.gh.style.left = (D.l0 + dx) + 'px'; D.gh.style.top = (D.t0 + dy) + 'px'; D.gh.classList.toggle('mv', D.moved);
+    if (D.moved && !D.sm) { D.sm = 1; const r0 = D.gh.getBoundingClientRect(), k = Math.min(1, 64 / Math.max(r0.width, r0.height, 1)); D.gw = r0.width * k; D.gh2 = r0.height * k; D.gh.style.transformOrigin = '0 0'; D.gh.style.transform = 'scale(' + k + ')'; } if (D.sm) { const fl = e.clientX + 18 + D.gw > innerWidth - 4; D.gh.style.left = (fl ? e.clientX - 18 - D.gw : e.clientX + 18) + 'px'; D.gh.style.top = Math.max(2, e.clientY - D.gh2 - 18) + 'px'; } else { D.gh.style.left = (D.l0 + dx) + 'px'; D.gh.style.top = (D.t0 + dy) + 'px'; } D.gh.classList.toggle('mv', D.moved);
     const t = tgtAt(e.clientX, e.clientY); if (t !== D.hov) { if (D.hov) D.hov.classList.remove('mpdhov'); if (t) t.classList.add('mpdhov'); D.hov = t; } }, { passive: false });
   const up = e => { if (!D || (e && e.pointerId != null && e.pointerId !== D.id)) return; const d = D; D = null; try { document.body.releasePointerCapture(d.id); } catch (x) {} document.body.classList.remove('mpddrag'); if (d.hov) d.hov.classList.remove('mpdhov'); d.g.classList.remove('mpdlift');
     const t = e && e.clientX != null ? tgtAt(e.clientX, e.clientY) : null;
@@ -12887,7 +12887,7 @@ const B2 = (() => {
       D = { g, gh, p: g.dataset.p, x0: e.clientX, y0: e.clientY, l0, t0, id: e.pointerId, moved: false, hov: null }; g.classList.add('b2lift');
       try { document.body.setPointerCapture(e.pointerId); } catch (er) {} document.body.classList.add('b2drag'); try { Sound.click(); } catch (er) {} }, true);
     document.addEventListener('pointermove', e => { if (!D || e.pointerId !== D.id) return; e.preventDefault(); const dx = e.clientX - D.x0, dy = e.clientY - D.y0; if (Math.hypot(dx, dy) > 6) D.moved = true;
-      D.gh.style.left = (D.l0 + dx) + 'px'; D.gh.style.top = (D.t0 + dy) + 'px'; D.gh.classList.toggle('mv', D.moved);
+      if (D.moved && !D.sm) { D.sm = 1; const sv2 = D.gh.firstElementChild, w0 = +sv2.getAttribute('width'), h0 = +sv2.getAttribute('height'), k = Math.min(1, 56 / Math.max(w0, h0, 1)); D.gw = w0 * k; D.gh2 = h0 * k; sv2.setAttribute('width', D.gw); sv2.setAttribute('height', D.gh2); D.gh.classList.add('sm'); } if (D.sm) { const fl = e.clientX + 18 + D.gw > innerWidth - 4; D.gh.classList.toggle('fl', fl); D.gh.style.left = (fl ? e.clientX - 18 - D.gw : e.clientX + 18) + 'px'; D.gh.style.top = Math.max(2, e.clientY - D.gh2 - 18) + 'px'; } else { D.gh.style.left = (D.l0 + dx) + 'px'; D.gh.style.top = (D.t0 + dy) + 'px'; } D.gh.classList.toggle('mv', D.moved);
       const t = tgtAt(e.clientX, e.clientY); if (t !== D.hov) { if (D.hov) D.hov.classList.remove('b2hov'); if (t) t.classList.add('b2hov'); D.hov = t; } }, { passive: false });
     const up = e => { if (!D || (e && e.pointerId != null && e.pointerId !== D.id)) return; const d = D; D = null; try { document.body.releasePointerCapture(d.id); } catch (er) {} document.body.classList.remove('b2drag');
       if (d.hov) d.hov.classList.remove('b2hov'); d.g.classList.remove('b2lift'); const t = e && e.clientX != null ? tgtAt(e.clientX, e.clientY) : null;
@@ -12896,7 +12896,7 @@ const B2 = (() => {
     document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
     try { const s = document.createElement('style'); s.textContent = `
 #toolBody .b2d{cursor:grab;touch-action:none}#toolBody .b2d:hover>*{filter:brightness(1.06)}#toolBody .b2d.b2lift{opacity:.35}
-.b2ghost{position:fixed;z-index:99999;pointer-events:none;transition:transform .12s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}.b2ghost.mv{transform:scale(1.08) rotate(-3deg)}.b2ghost.back{transition:left .24s ease,top .24s ease,opacity .24s;opacity:.2}
+.b2ghost.sm{opacity:.88;transform:none!important}.b2ghost.sm.fl::after{left:auto;right:-27px}.b2ghost.sm::after{content:'';position:absolute;left:-27px;bottom:-27px;width:12px;height:12px;border-radius:50%;background:#f97316;border:3px solid #fff;box-shadow:0 0 0 2px #f97316,0 2px 6px rgba(0,0,0,.3)}.b2ghost{position:fixed;z-index:99999;pointer-events:none;transition:transform .12s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}.b2ghost.mv{transform:scale(1.08) rotate(-3deg)}.b2ghost.back{transition:left .24s ease,top .24s ease,opacity .24s;opacity:.2}
 .b2ghost svg{overflow:visible;font-family:inherit;font-weight:900}
 #toolBody .b2t .b2tz{transition:fill .12s,stroke .12s}#toolBody .b2t.b2hov .b2tz{fill:#dcfce7!important;stroke:#16a34a!important;stroke-width:4!important}
 body.b2drag,body.b2drag *{cursor:grabbing!important}
@@ -13280,8 +13280,8 @@ const DV5 = (() => {
   const divs = n => { const o = []; for (let k = 1; k <= n; k++) if (n % k === 0) o.push(k); return o; };
   const box = (s, info, done, H) => M4.box(M4.svg(960, H || 470, s, 'b2svg'), info, { done, wide: true });
   const HD = { t: '', s: '', h: '' };
-  const head = (t, sub) => (HD.t = t, HD.s = sub || '', '') + `<rect x="120" y="8" width="720" height="${sub ? 84 : 66}" rx="18" fill="#fff" stroke="#a78bfa" stroke-width="4"/>` + TX(480, 50, t, { fs: t.length > 26 ? 26 : 32, fill: '#1e1b4b', w: 900 }) + (sub ? TX(480, 80, sub, { fs: 18, fill: '#7c3aed', w: 800 }) : '');
-  const hint = (t, y = 432) => (HD.h = t, '') + `<rect x="${480 - Math.min(440, t.length * 9 + 40)}" y="${y}" width="${Math.min(880, t.length * 18 + 80)}" height="34" rx="17" fill="#fff" stroke="#7c3aed" stroke-width="3"/>` + TX(480, y + 23, '👆 ' + t, { fs: 17, fill: '#5b21b6', w: 900 });
+  const head = (t, sub) => { HD.t = t; HD.s = sub || ''; return ''; };
+  const hint = (t, y = 432) => { HD.h = t; return ''; };
   const info = (title, rows, done, st) => (st ? M4.rows(st[0], [[st[1], st[2], st[3] || '', 1]], '') : '') + `<div class="dvlh">${title}</div>` + (rows.length > 4 ? [[`⋯ 앞에서 ${rows.length - 4}번 더 했어요`, null, 1]].concat(rows.slice(-4)) : rows).map(r => `<div class="dvlog ${r[1] ? 'ok' : r[1] === false ? 'no' : ''}">${r[0]}</div>`).join('') + (done ? M4.eq(done, 'ok') : '');
   /* ---------- 그림 조각 ---------- */
   const cookie = (x, y, r, c) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c || '#e7a64b'}" stroke="#92400e" stroke-width="${Math.max(1.5, r / 9)}"/><circle cx="${x - r * .35}" cy="${y - r * .3}" r="${r * .14}" fill="#5b3412"/><circle cx="${x + r * .32}" cy="${y - r * .05}" r="${r * .13}" fill="#5b3412"/><circle cx="${x - r * .05}" cy="${y + r * .38}" r="${r * .13}" fill="#5b3412"/></g>`;
@@ -13309,9 +13309,9 @@ const DV5 = (() => {
         if (!d.ok) for (let i = 1; i <= n; i++) { const gx = i < n ? x0 + (i - .5) * sp : x0 + (n - 1) * sp + sp * .5 + 26; const w = i < n ? Math.max(16, sp * .6) : 46;
           s += zone('g' + i, `<rect class="b2tz" x="${gx - w / 2}" y="${Y - r - 30}" width="${w}" height="${2 * r + 60}" rx="8" fill="${i === n ? '#fef3c7' : 'rgba(255,255,255,.01)'}" stroke="${i === n ? '#f59e0b' : 'none'}" stroke-width="2" stroke-dasharray="5 4"/>${i === n ? TX(gx, Y + 6, '통째', { fs: 13, fill: '#92400e', w: 900 }) : `<line x1="${gx}" y1="${Y - r - 18}" x2="${gx}" y2="${Y + r + 18}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 4"/>`}`); }
         /* 봉지 */
-        if (k) { const bw = Math.min(96, 820 / Math.max(q + (rm ? 1 : 0), 1) - 10), tot = q * (bw + 10) - 10, bx = 480 - tot / 2;
+        if (k) { const bw = Math.min(96, 760 / Math.max(q + (rm ? 1 : 0), 1) - 10), tot = q * (bw + 10) - 10, bx = 558 - tot / 2;
           for (let g = 0; g < q; g++) s += bag(bx + g * (bw + 10), 318, bw, Math.min(96, bw * 1.05), g % 2 ? '#fde68a' : '#fcd34d', `${k}${U}`);
-          s += TX(480, 440, rm ? `${q}봉지에 ${k}${U}씩 담고 ${rm}${U}가 남았어요` : `${q}봉지에 ${k}${U}씩 · 남는 것 없음`, { fs: 18, fill: rm ? '#b91c1c' : '#15803d', w: 900 }); }
+          s += TX(558, 440, rm ? `${q}봉지에 ${k}${U}씩 담고 ${rm}${U}가 남았어요` : `${q}봉지에 ${k}${U}씩 · 남는 것 없음`, { fs: 18, fill: rm ? '#b91c1c' : '#15803d', w: 900 }); }
         /* 칸막이 집기 */
         if (!d.ok) s += drag('div', `<g>${RC(26, 318, 120, 120, '#fff', { st: '#ef4444', sw: 3, rx: 16 })}${divider(86, 334, 70)}${TX(86, 428, '칸막이', { fs: 17, fill: '#b91c1c', w: 900 })}</g>`, 'b2cue');
         if (!d.ok && !k) s += hint(`칸막이를 잡아 ${IT} 사이에 꽂아요 (맨 끝 칸 = 통째로 한 봉지)`, 360);
@@ -13333,33 +13333,40 @@ const DV5 = (() => {
      c = { t, kind, n, q, say(d) }
      ========================================================= */
   function RECT(c) {
-    const n = c.n, D = divs(n), pairs = D.filter(a => a <= n / a), X0 = 270, XW = 650, mw = XW / n;
+    const n = c.n, D = divs(n), pairs = D.filter(a => a <= n / a), per = n <= 12 ? n : Math.ceil(n / Math.ceil(n / 12)), crow = Math.ceil(n / per), X0 = 256, XW = 688, cw = XW / per;
+    const mini = (p, x, y, W, H, col) => { const cols = p[1], rows = p[0], z = Math.min(16, W / cols, H / rows), gw = cols * z, gh = rows * z, gx = x + (W - gw) / 2, gy = y + (H - gh) / 2; let o = `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="${col}" stroke="#14532d" stroke-width="1.5"/>`;
+      if (z >= 5) { for (let i = 1; i < cols; i++) o += `<line x1="${gx + i * z}" y1="${gy}" x2="${gx + i * z}" y2="${gy + gh}" stroke="#14532d" stroke-width=".8" opacity=".6"/>`; for (let i = 1; i < rows; i++) o += `<line x1="${gx}" y1="${gy + i * z}" x2="${gx + gw}" y2="${gy + i * z}" stroke="#14532d" stroke-width=".8" opacity=".6"/>`; } return o; };
     return { _ty: 'dvrect', t: c.t, kind: c.kind, q: d => d.ok ? '직사각형을 모두 찾았어요!' : c.q,
       init: () => ({ got: [], w: 0, ok: false, tried: {} }),
       view: d => { const w = d.w; let s = `<rect width="960" height="470" fill="#f0fdf4"/>`;
         const rows = w ? Math.ceil(n / w) : 0, full = w && n % w === 0;
-        s += head(w ? (full ? `가로 ${w} × 세로 ${n / w} = ${n}` : `가로 ${w}줄로는 마지막 줄이 ${n % w}개뿐!`) : `타일 ${n}개로 만들 수 있는 직사각형 모두 찾기`, w ? (full ? `${w}와 ${n / w}는 ${n}의 약수` : '직사각형이 되지 않아요') : '타일 더미를 가로 눈금으로 끌어 한 줄에 몇 개씩 놓을지 정해요');
-        /* 가로 눈금 */
-        s += RC(X0 - 10, 104, XW + 20, 48, '#fff', { st: '#94a3b8', sw: 2, rx: 12 }) + TX(X0 - 22, 134, '가로', { fs: 15, fill: '#475569', w: 900, a: 'end' });
-        for (let k = 1; k <= n; k++) { const x = X0 + (k - .5) * mw, on = k === w, got = d.got.some(p => p[0] === k || p[1] === k);
-          s += zone('w' + k, `<rect class="b2tz" x="${x - mw / 2 + 1}" y="108" width="${mw - 2}" height="40" rx="6" fill="${on ? '#bbf7d0' : got ? '#dcfce7' : '#f8fafc'}" stroke="${on ? '#16a34a' : '#e2e8f0'}" stroke-width="2"/>${TX(x, 135, k, { fs: Math.min(18, mw * .55), fill: got ? '#15803d' : '#334155', w: 900 })}`); }
-        /* 타일 배치 */
-        if (w) { const sz = Math.min(44, 620 / w, 250 / rows), gw = w * sz, gx = X0 + XW / 2 - gw / 2, gy = 168;
+        s += head(w ? (full ? `한 줄에 ${w}개씩 ${n / w}줄 → ${w} × ${n / w} = ${n}` : `한 줄에 ${w}개씩 놓으면 마지막 줄이 ${n % w}개뿐!`) : `타일 ${n}개로 만들 수 있는 직사각형 모두 찾기`, w ? (full ? `${w}와 ${n / w}는 ${n}의 약수` : '빈틈없는 직사각형이 되지 않아요') : '타일 더미를 수 카드로 끌어 한 줄에 몇 개씩 놓을지 정해요');
+        /* 한 줄에 몇 개씩: 큰 수 카드 */
+        s += TX(X0, 22, '한 줄에 몇 개씩?', { fs: 18, fill: '#166534', w: 900, a: 'start' });
+        for (let k = 1; k <= n; k++) { const r = Math.floor((k - 1) / per), i = (k - 1) % per, x = X0 + i * cw, y = 34 + r * 62, on = k === w, got = d.got.some(p => p[0] === k || p[1] === k), bad = d.tried[k] && n % k;
+          s += zone('w' + k, `<rect class="b2tz" x="${x + 3}" y="${y}" width="${cw - 6}" height="54" rx="12" fill="${on ? (full ? '#bbf7d0' : '#fee2e2') : got ? '#dcfce7' : bad ? '#f1f5f9' : '#fff'}" stroke="${on ? (full ? '#16a34a' : '#dc2626') : got ? '#4ade80' : '#94a3b8'}" stroke-width="${on ? 4 : 2.5}"/>${TX(x + cw / 2, y + 36, k, { fs: Math.min(26, cw * .5), fill: bad ? '#94a3b8' : got ? '#15803d' : '#1e293b', w: 900 })}`); }
+        const ty = 34 + crow * 62 + 16, TH = 456 - ty;
+        /* 놓인 타일 */
+        if (w) { const sz = Math.min(46, (XW - 120) / w, (TH - 30) / rows), gw = w * sz, gh = rows * sz, gx = X0 + XW / 2 - gw / 2, gy = ty + (TH - 24 - gh) / 2;
           for (let i = 0; i < n; i++) { const rr = Math.floor(i / w), cc = i % w; s += tile(gx + cc * sz, gy + rr * sz, sz, full ? '#4ade80' : rr === rows - 1 ? '#fca5a5' : '#60a5fa'); }
-          s += `<rect x="${gx - 4}" y="${gy - 4}" width="${gw + 8}" height="${rows * sz + 8}" rx="8" fill="none" stroke="${full ? '#16a34a' : '#dc2626'}" stroke-width="3" stroke-dasharray="${full ? '' : '8 6'}"/>`;
-          if (full) s += TX(gx - 14, gy + rows * sz / 2 + 6, `${n / w}`, { fs: 20, fill: '#15803d', w: 900, a: 'end' }) + TX(gx + gw / 2, gy + rows * sz + 26, `${w}`, { fs: 20, fill: '#15803d', w: 900 }); }
-        else s += hint('타일 더미를 잡아 가로 눈금의 수 위에 놓아요', 260);
-        /* 타일 더미 */
-        if (!d.ok) { let st = ''; for (let i = 0; i < Math.min(n, 12); i++) st += tile(70 + (i % 4) * 26, 190 + Math.floor(i / 4) * 26 - (i % 2) * 2, 26, '#60a5fa');
-          s += drag('pile', `<g>${RC(34, 160, 186, 170, '#fff', { st: '#2563eb', sw: 3, rx: 18 })}${st}${TX(127, 310, `타일 ${n}개`, { fs: 18, fill: '#1e3a8a', w: 900 })}</g>`, 'b2cue'); }
-        /* 찾은 짝 */
-        s += RC(30, 352, 196, 100, '#fff', { st: '#16a34a', sw: 2, rx: 14 }) + TX(128, 376, '찾은 직사각형', { fs: 15, fill: '#15803d', w: 900 });
-        d.got.forEach((p, i) => { s += TX(128, 400 + i * 20, `${p[0]} × ${p[1]}`, { fs: 17, fill: '#14532d', w: 900 }); });
+          if (!full) for (let i = n; i < rows * w; i++) { const cc = i % w; s += `<rect x="${gx + cc * sz + 2}" y="${gy + (rows - 1) * sz + 2}" width="${sz - 4}" height="${sz - 4}" rx="4" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>`; }
+          s += `<rect x="${gx - 4}" y="${gy - 4}" width="${gw + 8}" height="${gh + 8}" rx="8" fill="none" stroke="${full ? '#16a34a' : '#dc2626'}" stroke-width="3" stroke-dasharray="${full ? '' : '8 6'}"/>`;
+          s += TX(gx - 12, gy + gh / 2 + 8, full ? `${n / w}줄` : `${rows}줄?`, { fs: 20, fill: full ? '#15803d' : '#b91c1c', w: 900, a: 'end' }) + TX(gx + gw / 2, gy + gh + 26, `${w}개씩`, { fs: 20, fill: full ? '#15803d' : '#b91c1c', w: 900 }); }
+        else s += RC(X0 + 60, ty + 20, XW - 120, TH - 40, '#fff', { st: '#bbf7d0', sw: 3, rx: 18 }) + TX(X0 + XW / 2, ty + TH / 2 + 8, '여기에 타일이 줄지어 놓여요', { fs: 22, fill: '#86efac', w: 900 });
+        /* 왼쪽: 타일 더미 */
+        if (!d.ok) { let st = ''; for (let i = 0; i < Math.min(n, 12); i++) st += tile(62 + (i % 4) * 30, 26 + Math.floor(i / 4) * 30 - (i % 2) * 2, 30, '#60a5fa');
+          s += drag('pile', `<g>${RC(18, 10, 212, 150, '#fff', { st: '#2563eb', sw: 3, rx: 18 })}${st}${TX(124, 146, `타일 ${n}개`, { fs: 20, fill: '#1e3a8a', w: 900 })}</g>`, 'b2cue'); }
+        /* 왼쪽 아래: 찾은 직사각형 그림 */
+        const gy0 = d.ok ? 10 : 176, gH = 456 - gy0; s += RC(18, gy0, 212, gH, '#fff', { st: '#16a34a', sw: 2.5, rx: 16 }) + TX(124, gy0 + 26, '찾은 직사각형', { fs: 18, fill: '#15803d', w: 900 });
+        const sh = Math.min(54, (gH - 44) / Math.max(pairs.length, 3));
+        d.got.forEach((p, i) => { const y = gy0 + 38 + i * sh; s += mini(p, 28, y + 3, 118, sh - 10, '#86efac') + TX(220, y + sh / 2 + 6, `${p[0]} × ${p[1]}`, { fs: 17, fill: '#14532d', w: 900, a: 'end' }); });
+        if (!d.ok) { const y = gy0 + 38 + d.got.length * sh; if (y + sh < gy0 + gH) s += `<rect x="30" y="${y + 3}" width="188" height="${sh - 10}" rx="10" fill="none" stroke="#86efac" stroke-width="2.5" stroke-dasharray="7 5"/>` + TX(124, y + sh / 2 + 4, '다음 직사각형은?', { fs: 15, fill: '#16a34a', w: 900 }); }
+        if (!w) s += hint('타일 더미를 잡아 수 카드 위에 놓아요');
         const R = d.got.map(p => [`${p[0]} × ${p[1]} = ${n} → ${p[0]}, ${p[1]}`, true]);
         return box(s, info('🟦 찾은 곱셈식', R.length ? R : [['아직 없어요', null]], d.ok ? `${n}의 약수: <b>${D.join(', ')}</b>` : '', [`🟦 타일 ${n}개`, '찾은 직사각형', d.got.length, '개']), d.ok); },
       on: { 'act:m4set'(d, v, el, api) { if (d.ok) return; const m = msg(v);
-          if (m.a === 'tap' || m.a === 'miss') { api.say(false, '타일 더미를 <b>잡아 끌어서</b> 가로 눈금의 수 위에 놓아요.', true); return; }
-          if (m.a !== 'drop' || m.p !== 'pile' || !/^w\d+$/.test(m.t)) return; const w = +m.t.slice(1); d.w = w;
+          if (m.a === 'tap' || m.a === 'miss') { api.say(false, '타일 더미를 <b>잡아 끌어서</b> 수 카드 위에 놓아요.', true); return; }
+          if (m.a !== 'drop' || m.p !== 'pile' || !/^w\d+$/.test(m.t)) return; const w = +m.t.slice(1); d.w = w; d.tried[w] = 1;
           if (n % w) { api.say(false, `한 줄에 ${w}개씩 놓으면 마지막 줄이 ${n % w}개뿐이라 직사각형이 아니에요. ${n} ÷ ${w}는 나누어떨어지지 않아요.`, true); bad(); return; }
           const p = [Math.min(w, n / w), Math.max(w, n / w)]; if (d.got.some(q => q[0] === p[0])) { api.say(true, `${w} × ${n / w}는 이미 찾은 <b>${p[0]} × ${p[1]}</b> 직사각형을 돌린 모양이에요.`, true); return; }
           d.got.push(p); d.got.sort((a, b) => a[0] - b[0]); pop(); api.clear();
@@ -13367,6 +13374,9 @@ const DV5 = (() => {
           else api.say(true, `${w} × ${n / w} = ${n}! <b>${p[0]}</b>와 <b>${p[1]}</b>는 ${n}의 약수예요.`, true); } },
       _solve(d, on) { pairs.forEach(a => on('act:m4set', `drop:pile:w${a}`)); } };
   }
+
+
+
 
   /* =========================================================
      ARC · 약수 짝 무지개: 수를 잡아 곱해서 n이 되는 짝 수 위에 놓으면 무지개가 이어져요
@@ -13597,20 +13607,25 @@ const DV5 = (() => {
     const a = c.a, b = c.b, mul = c.mode === 'mul', IT = c.items, L = mul ? '배수' : '약수';
     const inA = v => mul ? v % a === 0 : a % v === 0, inB = v => mul ? v % b === 0 : b % v === 0;
     const where = v => inA(v) && inB(v) ? 'AB' : inA(v) ? 'A' : inB(v) ? 'B' : 'N';
-    const Z = { A: [330, 300], AB: [480, 300], B: [630, 300], N: [872, 444] };
+    const CY = 300, Z = { A: [236, CY], AB: [420, CY], B: [604, CY], N: [866, 318] }, PER = { A: 2, AB: 2, B: 2, N: 2 }, SPX = { A: 78, AB: 64, B: 78, N: 78 };
     return { _ty: 'dvvenn', t: c.t, kind: c.kind, q: d => d.ok ? '다 넣었어요!' : c.q,
       init: () => ({ put: {}, ok: false }),
       view: d => { let s = `<rect width="960" height="470" fill="#f8fafc"/>`;
         s += head(`${a}의 ${L}와 ${b}의 ${L}`, '수 카드를 잡아 알맞은 곳에 넣어요 (겹친 곳 = 둘 다)');
-        s += `<circle cx="380" cy="300" r="150" fill="rgba(59,130,246,.12)" stroke="#2563eb" stroke-width="4"/><circle cx="580" cy="300" r="150" fill="rgba(234,88,12,.12)" stroke="#ea580c" stroke-width="4"/>`;
-        s += TX(300, 170, `${a}의 ${L}`, { fs: 20, fill: '#1d4ed8', w: 900 }) + TX(660, 170, `${b}의 ${L}`, { fs: 20, fill: '#c2410c', w: 900 }) + TX(480, 186, `공${L}`, { fs: 18, fill: '#7c3aed', w: 900 });
-        const zr = { A: `<path class="b2tz" d="M480,188 A150,150 0 1 0 480,412 A150,150 0 0 1 480,188z" fill="rgba(255,255,255,.01)"/>`, AB: `<path class="b2tz" d="M480,188 A150,150 0 0 1 480,412 A150,150 0 0 1 480,188z" fill="rgba(255,255,255,.01)"/>`, B: `<path class="b2tz" d="M480,188 A150,150 0 1 1 480,412 A150,150 0 0 0 480,188z" fill="rgba(255,255,255,.01)"/>`, N: `<rect class="b2tz" x="790" y="360" width="164" height="104" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>` + TX(872, 382, '둘 다 아니에요', { fs: 14, fill: '#64748b', w: 900 }) };
+        s += `<ellipse cx="300" cy="${CY}" rx="200" ry="160" fill="rgba(59,130,246,.12)" stroke="#2563eb" stroke-width="4"/><ellipse cx="540" cy="${CY}" rx="200" ry="160" fill="rgba(234,88,12,.12)" stroke="#ea580c" stroke-width="4"/>`;
+        s += TX(150, 132, `${a}의 ${L}`, { fs: 26, fill: '#1d4ed8', w: 900 }) + TX(690, 132, `${b}의 ${L}`, { fs: 26, fill: '#c2410c', w: 900 }) + TX(420, 196, `공${L}`, { fs: 21, fill: '#7c3aed', w: 900 });
+        const t0 = CY - 128, t1 = CY + 128;
+        const zr = { A: `<path class="b2tz" d="M420,${t0} A200,160 0 1 0 420,${t1} A200,160 0 0 1 420,${t0}z" fill="rgba(255,255,255,.01)"/>`, AB: `<path class="b2tz" d="M420,${t0} A200,160 0 0 1 420,${t1} A200,160 0 0 1 420,${t0}z" fill="rgba(255,255,255,.01)"/>`, B: `<path class="b2tz" d="M420,${t0} A200,160 0 1 1 420,${t1} A200,160 0 0 0 420,${t0}z" fill="rgba(255,255,255,.01)"/>`,
+          N: `<rect class="b2tz" x="776" y="150" width="180" height="310" rx="18" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="8 6"/>` + TX(866, 182, '둘 다 아니에요', { fs: 20, fill: '#475569', w: 900 }) };
         if (!d.ok) Object.keys(zr).forEach(k => { s += zone(k, zr[k]); }); else s += zr.N;
-        Object.keys(Z).forEach(k => { const vs = IT.filter(v => d.put[v] === k); vs.forEach((v, i) => { const [cx, cy] = Z[k], per = k === 'AB' || k === 'N' ? 2 : 2, x = cx + ((i % per) - (per - 1) / 2) * 52, y = cy - (k === 'N' ? 20 : 40) + Math.floor(i / per) * (k === 'N' ? 40 : 46);
-          const top = d.ok && k === 'AB' && v === (mul ? Math.min(...IT.filter(x => where(x) === 'AB')) : Math.max(...IT.filter(x => where(x) === 'AB')));
-          s += RC(x - 23, y - 18, 46, 36, top ? '#fde68a' : '#fff', { st: top ? '#ca8a04' : k === 'AB' ? '#7c3aed' : '#64748b', sw: 2.5, rx: 10 }) + TX(x, y + 7, v, { fs: 18, fill: '#0f172a', w: 900 }) + (top ? TX(x, y - 22, '👑', { fs: 16 }) : ''); }); });
-        const left = IT.filter(v => !d.put[v]), w = 58, gx = 480 - (left.length * (w + 8) - 8) / 2;
-        left.forEach((v, i) => { s += drag('n' + v, `<g>${RC(gx + i * (w + 8), 96, w, 46, '#fff', { st: '#7c3aed', sw: 3, rx: 12 })}${TX(gx + i * (w + 8) + w / 2, 127, v, { fs: 22, fill: '#1e1b4b', w: 900 })}</g>`, 'b2cue'); });
+        const AB = IT.filter(x => where(x) === 'AB'), topV = AB.length ? (mul ? Math.min(...AB) : Math.max(...AB)) : null;
+        Object.keys(Z).forEach(k => { const vs = IT.filter(v => d.put[v] === k), per = k === 'AB' && vs.length <= 3 ? 1 : PER[k], nr = Math.ceil(vs.length / per), sy = k === 'N' ? 58 : Math.min(58, 230 / Math.max(nr, 1));
+          vs.forEach((v, i) => { const [cx, cy] = Z[k], inR = Math.min(per, vs.length - Math.floor(i / per) * per), x = cx + ((i % per) - (inR - 1) / 2) * SPX[k], y = (k === 'N' ? 232 : cy - (nr - 1) * sy / 2) + Math.floor(i / per) * sy, cw = k === 'AB' ? 56 : 64;
+            const top = d.ok && k === 'AB' && v === topV;
+            s += RC(x - cw / 2, y - 22, cw, 44, top ? '#fde68a' : '#fff', { st: top ? '#ca8a04' : k === 'AB' ? '#7c3aed' : k === 'A' ? '#2563eb' : k === 'B' ? '#ea580c' : '#64748b', sw: 3, rx: 11 }) + TX(x, y + 9, v, { fs: 24, fill: '#0f172a', w: 900 }) + (top ? TX(x + cw / 2 + 2, y - 14, '👑', { fs: 18 }) : ''); }); });
+        const left = IT.filter(v => !d.put[v]), w = Math.min(84, 900 / Math.max(left.length, 1) - 10), gx = 480 - (left.length * (w + 10) - 10) / 2;
+        left.forEach((v, i) => { s += drag('n' + v, `<g>${RC(gx + i * (w + 10), 16, w, 62, '#fff', { st: '#7c3aed', sw: 3.5, rx: 14 })}${TX(gx + i * (w + 10) + w / 2, 58, v, { fs: 30, fill: '#1e1b4b', w: 900 })}</g>`, 'b2cue'); });
+        if (!left.length) s += TX(480, 58, d.ok ? `겹친 곳의 수 = 공${L}` : '', { fs: 26, fill: '#7c3aed', w: 900 });
         const both = IT.filter(v => d.put[v] === 'AB').sort((x, y) => x - y);
         return box(s, info('🔵🟠 겹친 곳', both.length ? [[`공${L}: ${both.join(', ')}`, true]] : [['아직 없어요', null]], d.ok ? (mul ? `공배수 중 가장 작은 수 <b>${both[0]}</b> = 최소공배수` : `공약수 중 가장 큰 수 <b>${both[both.length - 1]}</b> = 최대공약수`) : '', [`🔵🟠 ${a}과 ${b}`, '남은 카드', left.length, '장']), d.ok, 470); },
       on: { 'act:m4set'(d, v, el, api) { if (d.ok) return; const mm = msg(v);
@@ -13621,6 +13636,9 @@ const DV5 = (() => {
           if (IT.every(y => d.put[y])) { d.ok = true; api.win(c.say ? c.say(d) : `겹친 곳의 수가 공${L}예요.`); } } },
       _solve(d, on) { IT.forEach(v => on('act:m4set', `drop:n${v}:${where(v)}`)); } };
   }
+
+
+
 
   /* =========================================================
      SQT · 가장 큰 정사각형 타일: 가로 a, 세로 b 바닥에 정사각형 타일 크기 카드를 놓아 남김없이 덮어요
@@ -13659,15 +13677,17 @@ const DV5 = (() => {
       init: () => ({ st: [[a, b]], ds: [], ok: false }),
       view: d => { let s = `<rect width="960" height="470" fill="#f0fdfa"/>`; const cur = d.st[d.st.length - 1], done = gcd(cur[0], cur[1]) === 1;
         s += head(lcmMode ? `${a}와 ${b}의 최소공배수 구하기` : `${a}와 ${b}의 최대공약수 구하기`, done ? (lcmMode ? `${d.ds.join(' × ')} × ${cur[0]} × ${cur[1]} = ${Lm}` : `${d.ds.join(' × ') || 1} = ${G}`) : '두 수를 함께 나누어떨어지게 하는 수 카드를 사다리 왼쪽 칸에 놓아요');
-        const X = 470, Y0 = 120, H = 58;
-        d.st.forEach((p, i) => { const y = Y0 + i * H; if (i < d.ds.length) { s += TX(X - 70, y + 38, d.ds[i], { fs: 30, fill: '#0f766e', w: 900 }) + `<path d="M${X - 40},${y + 4} v${H - 6} h230" fill="none" stroke="#0f766e" stroke-width="4"/>`; }
-          s += TX(X + 30, y + 38, p[0], { fs: 32, fill: '#0f172a', w: 900 }) + TX(X + 140, y + 38, p[1], { fs: 32, fill: '#0f172a', w: 900 }); });
+        const X = 470, Y0 = 26, H = Math.min(80, 300 / Math.max(d.st.length, 3)), fs = Math.min(44, H * .58);
+        d.st.forEach((p, i) => { const y = Y0 + i * H; if (i < d.ds.length) { s += TX(X - 66, y + H * .64, d.ds[i], { fs, fill: '#0f766e', w: 900 }) + `<path d="M${X - 26},${y + 6} v${H - 8} h330" fill="none" stroke="#0f766e" stroke-width="5"/>`; }
+          s += TX(X + 70, y + H * .64, p[0], { fs: fs + 2, fill: '#0f172a', w: 900 }) + TX(X + 220, y + H * .64, p[1], { fs: fs + 2, fill: '#0f172a', w: 900 }); });
         const yN = Y0 + (d.st.length - 1) * H;
-        if (!done && !d.ok) s += zone('slot', `<rect class="b2tz" x="${X - 100}" y="${yN + 4}" width="60" height="50" rx="10" fill="#fff" stroke="#14b8a6" stroke-width="3" stroke-dasharray="6 4"/>${TX(X - 70, yN + 36, '?', { fs: 26, fill: '#94a3b8', w: 900 })}`);
-        if (done) { s += `<rect x="${X - 120}" y="${Y0 - 6}" width="${lcmMode ? 330 : 80}" height="${(d.st.length - 1) * H + 6}" rx="14" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="${lcmMode ? '' : '8 5'}"/>`;
-          if (lcmMode) s += `<path d="M${X - 70},${yN + 64} h250" stroke="#f59e0b" stroke-width="3"/>`;
-          s += TX(480, 440, lcmMode ? `최소공배수 = ${d.ds.join(' × ')} × ${cur[0]} × ${cur[1]} = ${Lm}` : `최대공약수 = ${d.ds.join(' × ')} = ${G}`, { fs: 24, fill: '#b45309', w: 900 }); }
-        if (!done && !d.ok) CARDS.forEach((k, i) => { const x = 40 + (i % 2) * 96, y = 140 + Math.floor(i / 2) * 84; s += drag('c' + k, `<g>${RC(x, y, 80, 70, '#fff', { st: '#0d9488', sw: 3, rx: 14 })}${TX(x + 40, y + 46, k, { fs: 30, fill: '#115e59', w: 900 })}</g>`, 'b2cue'); });
+        if (!done && !d.ok) s += zone('slot', `<rect class="b2tz" x="${X - 112}" y="${yN + 4}" width="84" height="${H - 8}" rx="12" fill="#fff" stroke="#14b8a6" stroke-width="3.5" stroke-dasharray="7 5"/>${TX(X - 70, yN + H * .64, '?', { fs, fill: '#94a3b8', w: 900 })}`);
+        if (done) { s += `<rect x="${X - 118}" y="${Y0}" width="${lcmMode ? 400 : 96}" height="${(d.st.length - 1) * H}" rx="14" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="${lcmMode ? '' : '8 5'}"/>`;
+          if (lcmMode) s += `<rect x="${X + 20}" y="${yN + 2}" width="262" height="${H - 4}" rx="14" fill="none" stroke="#f59e0b" stroke-width="4"/>`;
+          s += RC(150, 360, 660, 76, '#fffbeb', { st: '#f59e0b', sw: 3, rx: 18 }) + TX(480, 410, lcmMode ? `최소공배수 = ${d.ds.join(' × ')} × ${cur[0]} × ${cur[1]} = ${Lm}` : `최대공약수 = ${d.ds.join(' × ')} = ${G}`, { fs: 30, fill: '#b45309', w: 900 }); }
+        else if (d.ds.length) s += TX(X + 145, Math.min(440, yN + H + 50), `${cur[0]}과 ${cur[1]}을 함께 나누는 수가 또 있을까?`, { fs: 21, fill: '#0f766e', w: 900 });
+        { const live = !done && !d.ok, cw = 96, chh = 80; CARDS.forEach((k, i) => { const x = 30 + (i % 2) * (cw + 12), y = 40 + Math.floor(i / 2) * (chh + 14), used = d.ds.includes(k), g = `<g opacity="${live ? 1 : used ? .9 : .3}">${RC(x, y, cw, chh, used && !live ? '#ccfbf1' : '#fff', { st: '#0d9488', sw: 3.5, rx: 16 })}${TX(x + cw / 2, y + chh * .66, k, { fs: 38, fill: '#115e59', w: 900 })}</g>`; s += live ? drag('c' + k, g, 'b2cue') : g; });
+          s += TX(132, 40 + Math.ceil(CARDS.length / 2) * (chh + 14) + 20, '나누는 수 카드', { fs: 18, fill: '#0f766e', w: 900 }); }
         const R = d.ds.map((k, i) => [`${d.st[i][0]}, ${d.st[i][1]} ÷ ${k} → ${d.st[i + 1][0]}, ${d.st[i + 1][1]}`, true]);
         return box(s, info('🪜 사다리 기록', R.length ? R : [['아직 없어요', null]], done ? (lcmMode ? `최소공배수 <b>${Lm}</b>` : `최대공약수 <b>${G}</b> · 공약수: ${divs(G).join(', ')}`) : '', ['🪜 나눗셈 사다리', '내려간 칸', d.ds.length, '칸']), d.ok); },
       on: { 'act:m4set'(d, v, el, api) { if (d.ok) return; const mm = msg(v);
@@ -13680,6 +13700,9 @@ const DV5 = (() => {
           else api.say(true, `${cur[0]} ÷ ${k} = ${nx[0]}, ${cur[1]} ÷ ${k} = ${nx[1]}. 아직 ${nx[0]}과 ${nx[1]}을 함께 나누는 수가 있어요!`, true); } },
       _solve(d, on) { let x = a, y = b; for (let t = 0; t < 8; t++) { const g = gcd(x, y); if (g === 1) break; const k = CARDS.filter(z => z > 1 && x % z === 0 && y % z === 0).sort((p, q) => q - p)[0] || g; on('act:m4set', `drop:c${k}:slot`); x /= k; y /= k; } } };
   }
+
+
+
 
   /* =========================================================
      FROGS · 두 개구리: 각자 자기 칸만큼 뛰어요. 둘 다 밟은 자리 = 공배수
@@ -13696,7 +13719,7 @@ const DV5 = (() => {
           s += LN(X0, Y, X1, Y, '#334155', 3); for (let v = 0; v <= M; v++) { const x = xv(v), big = v % st === 0; s += LN(x, Y - (big ? 9 : 5), x, Y + (big ? 9 : 5), '#64748b', big ? 2 : 1); if (v % 6 === 0 || P.includes(v)) s += TX(x, Y + 30, v, { fs: P.includes(v) && v ? 17 : 13, fill: P.includes(v) && v ? '#0f172a' : '#64748b', w: 900 }); }
           P.slice(1).forEach((v, i) => { const a1 = xv(P[i]), b1 = xv(v); s += `<path d="M${a1},${Y - 4} Q${(a1 + b1) / 2},${Y - 60} ${b1},${Y - 4}" fill="none" stroke="${col}" stroke-width="4"/>`; });
           const at = P[P.length - 1]; if (!d.ok) { s += drag(id, frog(xv(at), Y - 26, col), 'b2cue'); for (let v = at + 1; v <= Math.min(M, at + st + 3); v++) s += zone(id + v, `<rect class="b2tz" x="${xv(v) - sc / 2}" y="${Y - 50}" width="${sc}" height="70" fill="rgba(255,255,255,.01)"/>`); } else s += frog(xv(at), Y - 26, col);
-          s += TX(X0, Y - 44, `${st}칸씩`, { fs: 16, fill: col === '#4ade80' ? '#15803d' : '#c2410c', w: 900, a: 'start' }); });
+          s += TX(X1, Y - 44, `${st}칸씩`, { fs: 16, fill: col === '#4ade80' ? '#15803d' : '#c2410c', w: 900, a: 'end' }); });
         meet.forEach(v => { s += `<line x1="${xv(v)}" y1="${YA}" x2="${xv(v)}" y2="${YB}" stroke="#a855f7" stroke-width="4" stroke-dasharray="7 5"/><circle cx="${xv(v)}" cy="${(YA + YB) / 2}" r="16" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/>` + TX(xv(v), (YA + YB) / 2 + 6, '★', { fs: 16, fill: '#7c3aed', w: 900 }); });
         s += RC(40, 390, 880, 60, '#fff', { st: '#a855f7', sw: 3, rx: 16 }) + TX(64, 428, `${A}의 배수: ${d.pa.slice(1).join(', ') || '?'}   ·   ${B}의 배수: ${d.pb.slice(1).join(', ') || '?'}`, { fs: 18, fill: '#334155', w: 900, a: 'start' });
         return box(s, info('★ 만난 자리', meet.length ? meet.map(v => [`${v} = ${A} × ${v / A} = ${B} × ${v / B}`, true]) : [['아직 없어요', null]], d.ok ? `공배수: ${meet.join(', ')}, … 가장 작은 공배수 <b>${L}</b> = 최소공배수` : '', [`🐸 ${A}칸과 ${B}칸`, '만난 자리', meet.length, '곳']), d.ok); },
@@ -13720,7 +13743,7 @@ const DV5 = (() => {
       init: () => ({ na: 0, nb: 0, eq: [], ok: false }),
       view: d => { const ha = d.na * A, hb = d.nb * B; let s = `<rect width="960" height="470" fill="#fff7ed"/><rect y="${base}" width="960" height="50" fill="#d6d3d1"/>`;
         s += head(ha && ha === hb ? `두 탑 모두 ${ha} cm! (${A} × ${d.na} = ${B} × ${d.nb})` : `${A} cm 벽돌 탑과 ${B} cm 벽돌 탑`, ha && ha === hb ? `${ha}${jo2(ha)} ${A}와 ${B}의 공배수` : `지금 높이: 왼쪽 ${ha} cm · 오른쪽 ${hb} cm — 같은 높이를 만들어요`);
-        for (let v = 0; v <= MH; v += (MH > 40 ? 6 : 2)) { const y = base - v * sc; s += LN(470, y, 490, y, '#94a3b8', 1.5) + (v % 6 === 0 ? TX(500, y + 5, v, { fs: 12, fill: '#64748b', w: 800, a: 'start' }) : ''); }
+        for (let v = 0; v <= MH; v += (MH > 40 ? 6 : 2)) { const y = base - v * sc; s += LN(470, y, 490, y, '#94a3b8', 1.5) + (v % 6 === 0 ? TX(498, y + 6, v, { fs: 16, fill: '#475569', w: 900, a: 'start' }) : ''); }
         const tower = (x, n, h, col, id, lab) => { let t = ''; for (let i = 0; i < n; i++) t += `<rect x="${x - 60}" y="${base - (i + 1) * h * sc}" width="120" height="${h * sc - 2}" rx="4" fill="${col}" stroke="#7c2d12" stroke-width="2"/>`;
           return zone(id, `<rect class="b2tz" x="${x - 70}" y="${base - MH * sc - 10}" width="140" height="${MH * sc + 10}" fill="rgba(255,255,255,.01)"/>${t}`) + TX(x, base + 30, lab, { fs: 16, fill: '#7c2d12', w: 900 }); };
         s += tower(TA, d.na, A, '#fb923c', 'ta', `${A} cm 벽돌 · ${ha} cm`) + tower(TB, d.nb, B, '#60a5fa', 'tb', `${B} cm 벽돌 · ${hb} cm`);
@@ -13760,7 +13783,10 @@ const DV5 = (() => {
   const swap = (L, s, H, bg) => { const a = L.indexOf('<div class="m4fig">'); if (a < 0) return L; const b = L.indexOf('</div>', a); const t = HD.t, sub = HD.s, h = String(HD.h || '').replace(/\((\d+)\/(\d+)칸\)/, '($2칸 중 $1칸)');
     const fig = `<div class="dvpw">${t || sub ? `<div class="dvph">${t ? `<b>${t}</b>` : ''}${sub ? `<span>${sub}</span>` : ''}</div>` : ''}<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" class="b2svg dvpsvg" style="background:${bg}">${s}</svg>${h ? `<div class="dvphint">👆 ${h}</div>` : ''}</div>`;
     return L.slice(0, a + '<div class="m4fig">'.length) + fig + L.slice(b); };
-  const hookup = (name, P) => { const B = DV5[name]; DV5[name] = c => { const o = B(c), lv = o.view, pv = P(c); o.view = d => { HD.t = HD.s = HD.h = ''; const L = lv(d); if (!PT()) return L; try { const r = pv(d); return swap(L, r[0], r[1], r[2]); } catch (e) { return L; } }; return o; }; };
+  const land = L => { const a = L.indexOf('<div class="m4fig">'); if (a < 0) return L; const a2 = a + '<div class="m4fig">'.length, b = L.indexOf('</div>', a2); const t = HD.t, sub = HD.s, h = String(HD.h || '').replace(/\((\d+)\/(\d+)칸\)/, '($2칸 중 $1칸)');
+    const sv0 = L.slice(a2, b), bgm = sv0.match(/<rect width="960" height="470" fill="(#[0-9a-fA-F]{3,8})"\/>/), sv1 = bgm ? sv0.replace(bgm[0], '') : sv0;
+    return L.slice(0, a2) + `<div class="dvlw" style="${bgm ? 'background:' + bgm[1] + ';border-radius:14px' : ''}">${t || sub ? `<div class="dvph">${t ? `<b>${t}</b>` : ''}${sub ? `<span>${sub}</span>` : ''}</div>` : ''}<div class="dvlsv">${sv1}</div>${h ? `<div class="dvphint">👆 ${h}</div>` : ''}</div>` + L.slice(b); };
+  const hookup = (name, P) => { const B = DV5[name]; DV5[name] = c => { const o = B(c), lv = o.view, pv = P(c); o.view = d => { HD.t = HD.s = HD.h = ''; const L = lv(d); if (!PT()) return land(L); try { const r = pv(d); return swap(L, r[0], r[1], r[2]); } catch (e) { return L; } }; return o; }; };
   const grid = (n, per, cw, ch, x0, y0) => i => [x0 + ((i - 1) % per) * cw + cw / 2, y0 + Math.floor((i - 1) / per) * ch + ch / 2];
 
   /* SPLIT · 쿠키 줄은 여러 줄로 감아요. 칸막이 자리는 쿠키 사이마다 */
@@ -13842,7 +13868,7 @@ const DV5 = (() => {
         for (let v = lo; v <= hi; v++) { const x = Lx.xv(v), big = v % 5 === 0, mul = v > 0 && v % st === 0 && d.path.includes(v); s += LN(x, y - (big ? 12 : 7), x, y + (big ? 12 : 7), '#334155', big ? 2.5 : 1.5) + (big || mul ? T(x, y + 40, v, mul ? 26 : 22, mul ? '#c2410c' : '#334155') : '');
           if (!d.ok && v > d.at && v <= Math.min(M, d.at + st * 2 + 2)) s += zone('v' + v, `<rect class="b2tz" x="${x - Lx.cw / 2}" y="${y - 64}" width="${Lx.cw}" height="96" fill="rgba(255,255,255,.01)"/>`); } }
       d.path.forEach(v => { s += `<ellipse cx="${Lx.xv(v)}" cy="${yOf(Lx.rowOf(v)) + 4}" rx="16" ry="8" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>`; });
-      d.path.slice(1).forEach((v, i) => { s += hopArc(Lx, d.path[i], v, yOf, '#f97316', `+${st}`) + `<circle cx="${Lx.xv(v)}" cy="${yOf(Lx.rowOf(v))}" r="9" fill="#f97316" stroke="#fff" stroke-width="3"/>`; });
+      d.path.slice(1).forEach((v, i) => { s += hopArc(Lx, d.path[i], v, yOf, '#f97316', i === d.path.length - 2 && !d.ok ? '' : `+${st}`) + `<circle cx="${Lx.xv(v)}" cy="${yOf(Lx.rowOf(v))}" r="9" fill="#f97316" stroke="#fff" stroke-width="3"/>`; });
       const fx = Lx.xv(d.at), fy = yOf(Lx.rowOf(d.at)) - 36; s += d.ok ? frog(fx, fy, 1.5) : drag('frog', frog(fx, fy, 1.5), 'b2cue');
       const y = yOf(Lx.rows - 1) + 76; s += RC(20, y, 560, 120, '#fff', { st: '#f97316', sw: 4, rx: 18 }) + T(44, y + 40, `🐸 ${st}의 배수`, 26, '#9a3412', 'start') + T(44, y + 92, d.path.slice(1).join(', ') + (d.ok ? ', …' : d.path.length > 1 ? ', ?' : '?'), 34, '#c2410c', 'start');
       return [s, y + 130, '#e0f2fe']; }; });
@@ -13950,7 +13976,7 @@ const DV5 = (() => {
     const frog = (x, y, col) => `<g transform="translate(${x},${y}) scale(1.25)"><ellipse cx="0" cy="6" rx="22" ry="15" fill="${col}" stroke="#14532d" stroke-width="3"/><circle cx="-10" cy="-8" r="8" fill="${col}" stroke="#14532d" stroke-width="3"/><circle cx="10" cy="-8" r="8" fill="${col}" stroke="#14532d" stroke-width="3"/><circle cx="-10" cy="-9" r="3.5" fill="#0f172a"/><circle cx="10" cy="-9" r="3.5" fill="#0f172a"/></g>`;
     return d => { const meet = d.pa.filter(v => v > 0 && d.pb.includes(v)); let s = '';
       [[yA, d.pa, A, '#4ade80', 'fa', '#15803d'], [yB, d.pb, B, '#fb923c', 'fb', '#c2410c']].forEach(([yOf, P, st, col, id, tc]) => {
-        for (let r = 0; r < Lx.rows; r++) { const y = yOf(r), lo = r * S, hi = Math.min(M, lo + S - 1 + (r === Lx.rows - 1 ? 1 : 0)); s += LN(30, y, 570, y, '#334155', 3) + T(30, y - 58, `${st}칸씩`, 26, tc, 'start');
+        for (let r = 0; r < Lx.rows; r++) { const y = yOf(r), lo = r * S, hi = Math.min(M, lo + S - 1 + (r === Lx.rows - 1 ? 1 : 0)); s += LN(30, y, 570, y, '#334155', 3) + T(570, y - 58, `${st}칸씩`, 26, tc, 'end');
           for (let v = lo; v <= hi; v++) { const x = Lx.xv(v), big = v % st === 0; s += LN(x, y - (big ? 10 : 5), x, y + (big ? 10 : 5), '#64748b', big ? 2.5 : 1); if (v % 6 === 0 || P.includes(v)) s += T(x, y + 36, v, P.includes(v) && v ? 28 : 24, P.includes(v) && v ? '#0f172a' : '#64748b'); } }
         P.slice(1).forEach((v, i) => { s += hopArc(Lx, P[i], v, yOf, col, ''); });
         const at = P[P.length - 1], fx = Lx.xv(at), fy = yOf(Lx.rowOf(at)) - 30;
@@ -13974,6 +14000,9 @@ const DV5 = (() => {
   /* 세로 판 글자·크기 */
   try { const st = document.createElement('style'); st.textContent = `.m4fig:has(>.dvpw){height:auto!important;display:block!important;padding:4px!important;border-width:2px!important;overflow:visible!important}
 .dvpw svg.b2svg{border-radius:14px}
+#toolBody .m4p:has(.dvlw)>.m4info>*{zoom:min(var(--m4z),1.25)!important}#toolBody .m4p:has(.dvlw)>.m4info{max-width:290px;font-size:15px}#toolBody .m4p.wide:has(.dvlw)>.m4fig{flex:3.6 1 0}#toolBody .m4p:has(.dvlw) .m4vh{font-size:1.05rem}#toolBody .m4p:has(.dvlw) .m4vr b{font-size:1.6rem}#toolBody .m4p:has(.dvlw) .dvlh{font-size:1rem}#toolBody .m4p:has(.dvlw) .dvlog{font-size:.95rem}#toolBody .m4p:has(.dvlw) .m4eq{font-size:1.05rem}
+@media (max-height:520px) and (orientation:landscape){#toolBody .dvlw .dvph span,#toolBody .dvlw .dvphint{display:none!important}#toolBody .dvlw .dvph{padding:2px 8px!important}#toolBody .dvlw .dvph b{font-size:13px!important}#toolBody .m4p:has(.dvlw)>.m4info{max-width:190px!important;font-size:12px}#toolBody .m4p:has(.dvlw)>.m4info>*{zoom:.85!important}#toolBody .m4p.wide:has(.dvlw)>.m4fig{flex:4 1 0!important;padding:2px!important}}
+.dvlw{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;gap:6px}.dvlw .dvph{flex:none;padding:5px 12px;border-width:2.5px}.dvlw .dvph b{font-size:clamp(15px,1.25vw,21px)}.dvlw .dvph span{font-size:clamp(12px,.95vw,16px);margin-top:1px}.dvlsv{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}.dvlsv>svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit;font-weight:900}.dvlw .dvphint{flex:none;align-self:center;font-size:clamp(12px,.95vw,16px);padding:4px 14px}
 .dvpw{display:flex;flex-direction:column;gap:8px;width:100%}
 .dvph{background:#fff;border:3px solid #a78bfa;border-radius:16px;padding:8px 12px;text-align:center}
 .dvph b{display:block;font-size:1.12rem;color:#1e1b4b;line-height:1.35;word-break:keep-all}
@@ -15275,7 +15304,7 @@ function fit() { const k = step(); if (B.classList.contains('svsl-s2q')) { const
       else if (h > ch + 2 || w > cw + 2) { const lo = zmin(); let z = Math.max(lo, Math.min(ch / h, cw / w)); side.style.zoom = z.toFixed(3); for (let i = 0; i < 10 && z > lo && (side.scrollHeight > side.clientHeight + 1 || side.scrollWidth > side.clientWidth + 1); i++) { z *= .95; side.style.zoom = z.toFixed(3); } } } }
   if (k === 'basic') fitQ($('#s1body > .qcard'), $('#s1body'));
   if (k === 'jump') fitJ();
-  if (k === 'mission') { const box = $('#s1body .sv-mission'), el = curEl(); if (box && el && !el.classList.contains('sv-heroboard')) { { const pp = el.querySelector('.svh-pic'); if (pp) { pp.style.removeProperty('height'); pp.style.removeProperty('aspect-ratio'); pp.classList.remove('svh-picfit'); } } el.style.zoom = 1; box.scrollTop = 0; const h = el.scrollHeight, w = el.scrollWidth, oth = [...box.children].filter(c => c !== el && c.offsetParent !== null).reduce((a, c) => a + c.getBoundingClientRect().height + 8, 0), avail = box.clientHeight - oth; if (h > avail + 2) { let z = Math.max(.64, avail / h); el.style.zoom = z.toFixed(3); for (let i = 0; i < 12 && z > .64 && box.scrollHeight > box.clientHeight + 1; i++) { z *= .96; el.style.zoom = z.toFixed(3); } for (let i = 0; i < 10 && z < 1; i++) { const z2 = Math.min(1, z * 1.03); el.style.zoom = z2.toFixed(3); if (box.scrollHeight > box.clientHeight + 1) { el.style.zoom = z.toFixed(3); break; } z = z2; } if (box.scrollHeight > box.clientHeight + 1) { const pp = el.querySelector('.svh-pic'); if (pp) { const zz = parseFloat(el.style.zoom) || 1, ph = pp.getBoundingClientRect().height / zz, ov = (box.scrollHeight - box.clientHeight) / zz + 6; pp.style.setProperty('height', Math.max(110, ph - ov).toFixed(0) + 'px', 'important'); pp.style.setProperty('aspect-ratio', 'auto', 'important'); pp.classList.add('svh-picfit'); } } } }
+  if (k === 'mission') { const box = $('#s1body .sv-mission'), el = curEl(); if (box && el && !el.classList.contains('sv-heroboard')) { { const pp = el.querySelector('.svh-pic'); if (pp) { pp.style.removeProperty('height'); pp.style.removeProperty('aspect-ratio'); pp.classList.remove('svh-picfit'); } } el.style.zoom = 1; box.scrollTop = 0; const h = el.scrollHeight, w = el.scrollWidth, oth = [...box.children].filter(c => c !== el && c.offsetParent !== null).reduce((a, c) => a + c.getBoundingClientRect().height + 8, 0), avail = box.clientHeight - oth; if (h > avail + 2) { const pp = el.querySelector('.svh-pic'); if (pp) { const ph = pp.getBoundingClientRect().height, cut = Math.min(h - avail + 4, ph * .34); if (cut > 6) { pp.style.setProperty('height', (ph - cut).toFixed(0) + 'px', 'important'); pp.style.setProperty('aspect-ratio', 'auto', 'important'); pp.classList.add('svh-picfit'); } } const h2 = el.scrollHeight; if (h2 > avail + 2) { let z = Math.max(.8, avail / h2); el.style.zoom = z.toFixed(3); for (let i = 0; i < 12 && z > .8 && box.scrollHeight > box.clientHeight + 1; i++) { z *= .97; el.style.zoom = z.toFixed(3); } for (let i = 0; i < 10 && z < 1; i++) { const z2 = Math.min(1, z * 1.02); el.style.zoom = z2.toFixed(3); if (box.scrollHeight > box.clientHeight + 1) { el.style.zoom = z.toFixed(3); break; } z = z2; } if (box.scrollHeight > box.clientHeight + 1 && pp) { const zz = parseFloat(el.style.zoom) || 1, ph = pp.getBoundingClientRect().height / zz, ov = (box.scrollHeight - box.clientHeight) / zz + 6; pp.style.setProperty('height', Math.max(96, ph - ov).toFixed(0) + 'px', 'important'); } for (let i = 0; i < 16 && z > .64 && box.scrollHeight > box.clientHeight + 1; i++) { z = Math.max(.64, z * .97); el.style.zoom = z.toFixed(3); } } } }
     const hb = $('#s1body .sv-heroboard:not(.svsl-off)'); if (hb) { const f = hb.querySelector('.sv-fig'), h = hb.querySelector('.sv-hb-h'); if (f) { f.style.zoom = 1; const st = hb.querySelector('.sv-hb-story'), tk = hb.querySelector('.sv-hb-task'), ch = hb.clientHeight - (h ? h.offsetHeight + 12 : 0) - (st ? st.offsetHeight + 10 : 0) - (tk ? tk.offsetHeight + 10 : 0) - 24, cw = hb.clientWidth - 24; const land = B.classList.contains('svsl-land'); hb.classList.remove('svsl-scrolly');
         /* 세로 화면(휴대폰): 그림을 너무 작게 줄이지 않고 폭에 맞춘 뒤, 넘치면 이 장면만 위아래로 스크롤 */
         if (!land) { const z = .97 * Math.max(.5, Math.min(1.2, cw / f.scrollWidth, Math.max(ch, 300) / f.scrollHeight)); f.style.zoom = z.toFixed(3); if (hb.scrollHeight > hb.clientHeight + 2) hb.classList.add('svsl-scrolly'); }
@@ -15994,6 +16023,7 @@ window.SCN_MAP = {
 .gfx-sno{animation:gfxShake .5s}@keyframes gfxShake{15%{transform:translateX(-9px)}30%{transform:translateX(8px);box-shadow:0 0 0 6px #f87171}45%{transform:translateX(-6px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 @media (prefers-reduced-motion:reduce){.gfx{display:none}}`; document.head.appendChild(s); } catch (e) {} })();
 </script><!--UNI-END-->
-<!--P136-START--><style>html body.svsl-on.svsl-port .sv-mission .svh-pic{height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:16/9!important;flex:none!important}html body.svsl-on.svsl-port .sv-mission .svh-pic .svh-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}html body.svsl-on .sv-mission .svh-pic.svh-picfit{background:#2a1f63!important}html body.svsl-on .sv-mission .svh-pic.svh-picfit .svh-bg{object-fit:contain!important}@media (max-width:760px),(max-height:520px){html body .sv-resume{flex:none!important;flex-wrap:nowrap!important;flex-direction:row!important;padding:6px 8px!important;margin:0 0 6px!important;gap:6px!important;min-height:0!important;height:auto!important}html body .sv-resume>div:first-child{min-width:0;flex:1 1 auto}html body .sv-resume b{font-size:12.5px!important;line-height:1.25!important;margin:0!important}html body .sv-resume span{display:none!important}html body .sv-resume .sv-row{flex-wrap:nowrap!important;gap:4px!important;flex-direction:row!important;flex:none!important;width:auto!important}html body .sv-resume .btn{padding:6px 9px!important;line-height:1.2!important;font-size:12px!important;min-height:0!important;width:auto!important;margin:0!important;white-space:nowrap;box-shadow:none!important}}@media (max-width:760px) and (orientation:portrait){html body[data-svst="mission"] #scratchFab#scratchFab{display:none!important}}@media (max-width:380px){html body .sv-resume>div:first-child{display:none!important}html body .sv-resume{justify-content:center!important}}@media (max-height:520px) and (orientation:landscape){html body.svsl-on.svsl-land .svh-stage{grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr)!important}html body.svsl-on.svsl-land .svh-hud{gap:6px 10px!important;padding:8px 12px!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;grid-template-areas:"title title" "vs vs" "talk goal" "talk obj"!important;grid-template-rows:auto auto auto auto!important;align-content:start!important;overflow-y:auto!important}html body.svsl-on.svsl-land .svh-hud .svh-talk{font-size:13.5px!important;line-height:1.4!important;padding:6px 10px!important;height:auto!important;max-height:none!important;overflow:visible!important;grid-template-columns:1fr!important}html body.svsl-on.svsl-land .svh-hud>*{min-height:0;position:relative!important}html body.svsl-on.svsl-land .svh-hud .svh-talk>.svh-ava{display:none!important}html body.svsl-on.svsl-land .svh-hud .svh-title{font-size:20px!important}html body.svsl-on.svsl-land .svh-hud .svh-goal,html body.svsl-on.svsl-land .svh-hud .svh-obj{font-size:13px!important}html body.svsl-on.svsl-land .svh-hud .svh-goal{margin-top:0!important}html body.svsl-on.svsl-land .svh-hud .svh-obj{left:auto!important;top:auto!important;transform:none!important;padding:4px 10px!important}}</style><!--P136-END-->
+<style id="u2fix">#toolBody .dvpw .dvph b{font-size:13.5px!important;line-height:1.3!important}#toolBody .dvpw .dvph span{font-size:11px!important}#toolBody .dvpw .dvph{padding:4px 8px!important;border-width:2px!important}</style><!--P136-START--><style>html body.svsl-on.svsl-port .sv-mission .svh-pic{height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:16/9!important;flex:none!important}html body.svsl-on.svsl-port .sv-mission .svh-pic .svh-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}html body.svsl-on .sv-mission .svh-pic.svh-picfit{background:#2a1f63!important}html body.svsl-on .sv-mission .svh-pic.svh-picfit .svh-bg{object-fit:contain!important}@media (max-width:760px),(max-height:520px){html body .sv-resume{flex:none!important;flex-wrap:nowrap!important;flex-direction:row!important;padding:6px 8px!important;margin:0 0 6px!important;gap:6px!important;min-height:0!important;height:auto!important}html body .sv-resume>div:first-child{min-width:0;flex:1 1 auto}html body .sv-resume b{font-size:12.5px!important;line-height:1.25!important;margin:0!important}html body .sv-resume span{display:none!important}html body .sv-resume .sv-row{flex-wrap:nowrap!important;gap:4px!important;flex-direction:row!important;flex:none!important;width:auto!important}html body .sv-resume .btn{padding:6px 9px!important;line-height:1.2!important;font-size:12px!important;min-height:0!important;width:auto!important;margin:0!important;white-space:nowrap;box-shadow:none!important}}@media (max-width:760px) and (orientation:portrait){html body[data-svst="mission"] #scratchFab#scratchFab{display:none!important}}@media (max-width:380px){html body .sv-resume>div:first-child{display:none!important}html body .sv-resume{justify-content:center!important}}@media (max-height:520px) and (orientation:landscape){html body.svsl-on.svsl-land .svh-stage{grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr)!important}html body.svsl-on.svsl-land .svh-hud{gap:6px 10px!important;padding:8px 12px!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;grid-template-areas:"title title" "vs vs" "talk goal" "talk obj"!important;grid-template-rows:auto auto auto auto!important;align-content:start!important;overflow-y:auto!important}html body.svsl-on.svsl-land .svh-hud .svh-talk{font-size:13.5px!important;line-height:1.4!important;padding:6px 10px!important;height:auto!important;max-height:none!important;overflow:visible!important;grid-template-columns:1fr!important}html body.svsl-on.svsl-land .svh-hud>*{min-height:0;position:relative!important}html body.svsl-on.svsl-land .svh-hud .svh-talk>.svh-ava{display:none!important}html body.svsl-on.svsl-land .svh-hud .svh-title{font-size:20px!important}html body.svsl-on.svsl-land .svh-hud .svh-goal,html body.svsl-on.svsl-land .svh-hud .svh-obj{font-size:13px!important}html body.svsl-on.svsl-land .svh-hud .svh-goal{margin-top:0!important}html body.svsl-on.svsl-land .svh-hud .svh-obj{left:auto!important;top:auto!important;transform:none!important;padding:4px 10px!important}}</style><!--P136-END-->
+<!--P137-START--><style>@media (max-width:560px) and (orientation:portrait){html body.svsl-on .sv-mission .svh-stage{gap:8px!important;padding-bottom:8px!important}html body.svsl-on .sv-mission .svh-hud{padding:10px 10px!important;gap:8px!important}html body.svsl-on .sv-mission .svh-talk{padding:8px 10px 8px 8px!important;line-height:1.45!important;gap:8px!important}html body.svsl-on .sv-mission .svh-obj{padding:5px 10px!important}html body.svsl-on .sv-mission .svh-obj .svh-seals{margin-top:4px!important}html body.svsl-on .sv-mission .svh-goal{padding:6px 10px!important;margin-top:0!important}html body.svsl-on .sv-mission .svh-vname{margin:0 auto!important}}</style><!--P137-END-->
 </body>
 </html>
