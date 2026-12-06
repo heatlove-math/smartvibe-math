@@ -3685,7 +3685,7 @@ const ST_TXT = { good: ['💪', '탄탄해요', '#0f766e'], mid: ['🔁', '한 �
 function diagAdvice(dl) {
   const low = dl.filter(d => d.st === 'low'), mid = dl.filter(d => d.st === 'mid'), none = dl.filter(d => d.st === 'none');
   const lines = [];
-  if (!low.length && !mid.length && !none.length) lines.push('모든 차시가 탄탄해요! 3단원 「규칙과 대응」로 자신 있게 출전해도 좋아요. 🚀');
+  if (!low.length && !mid.length && !none.length) lines.push('모든 차시가 탄탄해요! 4단원 「약분과 통분」으로 자신 있게 출전해도 좋아요. 🚀');
   low.forEach(d => lines.push(`<b>${d.n}차시 「${esc(d.t)}」</b>는 정답률이 ${Math.round(d.rate * 100)}%예요. 이 차시 앱의 <b>세트 1 개념 도구</b>부터 다시 공부해 보세요.`));
   mid.forEach(d => lines.push(`<b>${d.n}차시 「${esc(d.t)}」</b>는 거의 다 왔어요(${Math.round(d.rate * 100)}%). <b>약점 집중 연습</b>이나 그 차시의 <b>문제은행</b>으로 한 번 더 다져요.`));
   if (none.length) lines.push(`아직 확인하지 않은 차시: ${none.map(d => d.n + '차시').join(', ')} — 단원 평가 8문항을 풀면 모든 차시를 진단할 수 있어요.`);
@@ -3746,7 +3746,7 @@ function renderReport() {
         <button class="btn btn-primary btn-lg" data-act="submit">📤 선생님께 제출하기</button>
         <button class="btn btn-lg rp-print" data-act="print-open" data-v="report">🟨 3단원 종합 오답노트 &amp; 평가 리포트 A4 인쇄</button>
       </div>
-      <div class="row mt-3" style="justify-content:center"><button class="btn btn-sub" data-act="gem-box">💎 보석함</button><button class="btn btn-blue btn-lg" data-act="next-unit">🚀 3단원 「규칙과 대응」 영역으로 연속 출전</button></div>
+      <div class="row mt-3" style="justify-content:center"><button class="btn btn-sub" data-act="gem-box">💎 보석함</button><button class="btn btn-blue btn-lg" data-act="next-unit">🚀 4단원 「약분과 통분」 영역으로 연속 출전</button></div>
       <div class="text-xs muted font-bold mt-3">제작: SmartVibe · Powered by SmartVibe</div></div>`;
   countUp($('#resScore'), u.score, '점'); if (u.score >= 80) setTimeout(() => FX.rain(140), 400);
   mood(u.score >= 80 ? 'cheer' : 'happy', 3000);
