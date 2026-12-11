@@ -12402,6 +12402,61 @@ html.sv140 body.sv140-bplay.svsl-port #s2body .ytab td.yc small{display:none}
 /* 계산식 사다리: 끼울 자리가 폰에서 37px 로 좁던 것 → 보이는 칸은 그대로, 누르고 놓는 자리는 양옆 숫자 위로 10px 씩 넓힘 (v151) */
 .m4gap{position:relative}.m4gap::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-10px;right:-10px}
 
+/* ---- v153 4-1-1-2 자릿값 다트판 ---- */
+.m4dart{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:640px;margin:6px auto 0;padding:12px;border-radius:50% / 26%;background:radial-gradient(circle,#fff 0 28%,#fee2e2 28% 46%,#fff 46% 64%,#fecaca 64%);border:5px solid #b91c1c;box-shadow:0 6px 0 #7f1d1d}
+.m4dsl{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:74px;border-radius:12px;border:3px dashed #ef4444;background:rgba(255,255,255,.92);padding:4px 2px;box-sizing:border-box;cursor:pointer}
+.m4dsl small{font-weight:900;font-size:.78rem;color:#991b1b;white-space:nowrap}.m4dsl b{font-size:1.7rem;line-height:1.3;color:#111827;min-height:2.2rem}
+.m4dsl.on{border-style:solid;border-color:#16a34a;background:#f0fdf4}.m4dsl.dz-over,.m4dsl.over,.m4dsl.hov{border-color:#16a34a;transform:scale(1.06)}
+.m4darts{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:640px;margin:10px auto 0}
+.m4tok.dartk{display:flex;flex-direction:column;align-items:center;min-height:58px;padding:4px 0;border-radius:14px;background:#fff;border:3px solid #f59e0b;box-shadow:0 4px 0 #b45309}
+.m4tok.dartk i{font-style:normal;font-size:.9rem;line-height:1}.m4tok.dartk b{font-size:1.45rem;line-height:1.1;color:#78350f}
+@media(max-width:640px){.m4dart{gap:3px;padding:8px;border-width:4px}.m4dsl{min-height:62px;border-width:2px;padding:3px 0}.m4dsl small{font-size:.66rem}.m4dsl b{font-size:1.3rem}
+  .m4darts{grid-template-columns:repeat(5,minmax(0,1fr))}.m4tok.dartk{min-height:52px}}
+/* ---- v153 4-1-1-3 억·조 블록 쌓기 ---- */
+.m4tet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:660px;margin:6px auto 0}
+.m4tcol{display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;border-radius:14px;border:4px solid #334155;background:linear-gradient(180deg,#0f172a,#1e293b);padding:6px;box-sizing:border-box;transition:transform .15s,border-color .15s}
+.m4tcol.dz-over,.m4tcol.over,.m4tcol.hov{border-color:#facc15;transform:scale(1.03)}
+.m4tcol>b{display:block;text-align:center;margin-top:6px;font-size:1.5rem;color:#fde047;font-weight:900}
+.m4tcol .stk{display:flex;flex-direction:column-reverse;gap:4px}
+.m4tcol .stk span{display:block;text-align:center;font-weight:900;font-size:.78rem;color:#1e1b4b;background:linear-gradient(180deg,#a5f3fc,#22d3ee);border-radius:6px;padding:4px 2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);word-break:break-all}
+.m4tcards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.m4tok.tblk{padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,#fde68a,#f59e0b);border:3px solid #b45309;box-shadow:0 5px 0 #92400e;font-size:1.25rem;letter-spacing:.02em;color:#451a03}
+.sp{display:inline-block;width:.32em}
+@media(max-width:640px){.m4tet{gap:5px}.m4tcol{min-height:150px;padding:4px;border-width:3px}.m4tcol .stk span{font-size:.62rem}.m4tok.tblk{font-size:1.05rem;padding:8px 10px}}
+/* ---- v153 4-1-1-3 우주 탐사 예산 결제 ---- */
+.m4pay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center;max-width:680px;margin:4px auto 0;padding:14px;border-radius:20px;border:4px solid #6366f1;background:radial-gradient(circle at 20% 10%,#312e81,#0f172a 70%)}
+.m4till{text-align:center;border:5px dashed #a5b4fc;border-radius:20px;padding:10px 8px;background:rgba(255,255,255,.95);min-height:170px;box-sizing:border-box;transition:transform .15s}
+.m4till.dz-over,.m4till.over,.m4till.hov{border-color:#22c55e;transform:scale(1.03)}.m4till.full{border-style:solid;border-color:#22c55e;background:#f0fdf4}
+.m4till .amt small{display:block;font-weight:800;color:#64748b;font-size:.84rem}.m4till .amt b{font-size:1.5rem;color:#3730a3}
+.m4till .in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}.m4till .in em{font-style:normal;font-weight:800;color:#94a3b8;font-size:.9rem}
+.m4till .in u{text-decoration:none;font-weight:900;font-size:.82rem;border-radius:999px;padding:4px 10px;background:#e0e7ff;border:2px solid #6366f1;color:#312e81;cursor:pointer}
+.m4buns{display:grid;gap:10px}
+.m4tok.bun{display:flex;align-items:center;gap:8px;justify-content:center;min-height:60px;padding:6px;border-radius:16px;background:#fefce8;border:4px solid #eab308;box-shadow:0 5px 0 #a16207}
+.m4tok.bun i{font-style:normal;font-size:1.4rem}.m4tok.bun b{font-size:1.25rem;color:#713f12}.m4tok.bun small{font-weight:900;font-size:.75rem;color:#854d0e}
+@media(max-width:640px){.m4pay{grid-template-columns:1fr;gap:10px;padding:10px}.m4till{min-height:0}.m4buns{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.m4tok.bun{flex-direction:column;gap:0;min-height:74px;border-width:3px}.m4tok.bun b{font-size:1rem}}
+/* ---- v153 4-1-1-4 뛰어 세기 수 길 잇기 ---- */
+.m4path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin:6px auto 0;padding:10px;border-radius:18px;background:linear-gradient(180deg,#bbf7d0,#4ade80);border:4px solid #15803d;touch-action:none;user-select:none;-webkit-user-select:none}
+.m4pc{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;border-radius:14px;background:#fff;border:3px solid #86efac;box-shadow:0 4px 0 #16a34a;padding:4px;box-sizing:border-box}
+.m4pc b{font-size:.95rem;font-weight:900;color:#14532d;line-height:1.2;word-break:keep-all}
+.m4pc.st{border-color:#f59e0b;background:#fffbeb}.m4pc.st:before{content:"⭐";position:absolute;left:4px;top:2px;font-size:.8rem}
+.m4pc.on{background:#7c3aed;border-color:#4c1d95;box-shadow:0 4px 0 #3b0764}.m4pc.on b{color:#fff}
+.m4pc em{position:absolute;right:4px;top:2px;font-style:normal;font-weight:900;font-size:.75rem;color:#fde047}
+@media(max-width:640px){.m4path{gap:5px;padding:7px}.m4pc{min-height:60px;padding:2px}.m4pc b{font-size:.78rem}}
+/* ---- v153 4-1-1-5 수직선 풍선 꽂기 ---- */
+.m4bl{position:relative;height:150px;max-width:660px;margin:10px auto 0;padding:0 40px;border-radius:18px;background:linear-gradient(180deg,#e0f2fe,#f0f9ff);border:4px solid #0ea5e9;box-sizing:border-box}
+.m4bl .ln{position:absolute;left:40px;right:40px;top:98px;height:5px;border-radius:3px;background:#0c4a6e}
+.m4bl .tk{position:absolute;top:0;bottom:0;width:9%;margin-left:-4.5%;display:flex;flex-direction:column;align-items:center}
+.m4bl .tk i{position:absolute;top:90px;width:3px;height:20px;background:#0c4a6e}.m4bl .tk.big i{top:84px;height:32px;width:4px}
+.m4bl .tk em{position:absolute;top:118px;white-space:nowrap;font-style:normal;font-weight:900;font-size:.82rem;color:#0c4a6e}
+.m4bl .tk.dz-over,.m4bl .tk.over,.m4bl .tk.hov{background:rgba(250,204,21,.35);border-radius:10px}
+.m4bl .bal{position:absolute;top:2px;display:flex;flex-direction:column;align-items:center;font-size:1.6rem;line-height:1;animation:m4jump .4s ease-out}
+.m4bl .bal b{font-size:.72rem;white-space:nowrap;background:#fff;border:2px solid #0ea5e9;border-radius:8px;padding:1px 5px;color:#0c4a6e}
+.m4bals{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.m4tok.balt{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:18px;background:#fff;border:3px solid #f472b6;box-shadow:0 4px 0 #be185d}
+.m4tok.balt i{font-style:normal;font-size:1.6rem;line-height:1}.m4tok.balt b{font-size:1.05rem;color:#831843}
+.m4tok.balt.c1{border-color:#60a5fa;box-shadow:0 4px 0 #1d4ed8}.m4tok.balt.c1 b{color:#1e3a8a}.m4tok.balt.c2{border-color:#4ade80;box-shadow:0 4px 0 #15803d}.m4tok.balt.c2 b{color:#14532d}
+@media(max-width:640px){.m4bl{padding:0 22px;--pad:22px}.m4bl .ln{left:22px;right:22px}.m4bl .tk em{font-size:.66rem}.m4bl .bal b{font-size:.6rem}}
+
 </style><script id="sv140mg4">
 /* ===== 4학년 미니게임 20종: 고르기 → 직접 조작 (v149) =====
    엔진: 게임마다 gen(한 판 만들기) · view(그리기) · on(동작) · auto(검사용 풀이)를 적어 두면
@@ -12471,7 +12526,7 @@ html.sv140 body.sv140-bplay.svsl-port #s2body .ytab td.yc small{display:none}
   /* 게임 정의 바꿔 끼우기: 그 쪽에 그 이름의 게임이 있을 때만 */
   /* 한 판에 드는 품에 맞춘 점수 [한 판 점수, 제한 시간(초)] — 60점을 넘기면 악당이 물러나요.
      가벼운 조작 12점(5판) · 보통 15점(4판) · 여러 단계 20점(3판) */
-  const TUNE = { fish: [15, 60], pig: [15, 60], mixup: [15, 60], stones: [15], quick: [15], sortg: [12], diffg: [20, 90], missg: [20, 75], canq: [20, 90], race: [20], slide: [20, 90], tile: [20, 90], gate: [15], dig: [15], cart: [15],
+  const TUNE = { tilt: [20, 75], tetris: [15, 60], tycoon: [20, 75], snake: [20, 60], bubble: [15, 60], fish: [15, 60], pig: [15, 60], mixup: [15, 60], stones: [15], quick: [15], sortg: [12], diffg: [20, 90], missg: [20, 75], canq: [20, 90], race: [20], slide: [20, 90], tile: [20, 90], gate: [15], dig: [15], cart: [15],
     undo: [20, 75], eqjudge: [20], nextpick: [20], ordinal: [20], eqmatch: [15], desks: [15], ladder: [15] };
   /* 옛 게임(고르기) 설명이 남아 있던 둘째 슬라이드 */
   const S2 = { race: { t: '2. 한 자리 밀면 10배', txt: '자릿값 판에서 수를 왼쪽으로 한 자리 밀면 모든 숫자의 자리가 하나씩 올라가 10배가 돼요. 비게 된 일의 자리에는 0을 써요.', ill: '246 → 한 자리 밀기 → <b>2,460</b>' },
@@ -12484,6 +12539,8 @@ html.sv140 body.sv140-bplay.svsl-port #s2body .ytab td.yc small{display:none}
     if (tn[1]) { Lx.dur = tn[1]; Lx.goal = String(Lx.goal || '').replace(/^\d+초/, tn[1] + '초'); T(() => { if (QZG[id]) QZG[id].dur = tn[1]; }); }
     T(() => { const q = QZG[id]; if (q) { q.name = d.name; q.title = d.title; if (txt.sub) q.sub = txt.sub; q.desc = d.help; } });
     T(() => { const S = GUIDES[id]; if (!S) return; if (txt.gt) S.title = txt.gt; if (txt.g) S.slides[0].txt = txt.g; if (txt.ill) S.slides[0].ill = () => `<div class="gsay">${txt.ill}</div>`;
+      /* 수학 비밀 슬라이드 바꿔 끼우기 (v153: 옛 게임 설명·확인 문제가 남아 있던 것) */
+      if (txt.s3) { let k = S.slides.findIndex(sl => /수학 비밀/.test(sl.t || '')); if (k < 0) { S.slides.push({}); k = S.slides.length - 1; } const o = txt.s3; S.slides[k] = { t: o.t, txt: o.txt, ill: () => `<div class="gsay">${o.ill}</div>`, practice: o.pr ? { q: o.pr[0], ill: () => '', opts: o.pr[1], ans: o.pr[2], ex: o.pr[3] } : undefined }; }
       const s2 = S2[id]; if (s2 && S.slides[1]) { S.slides[1].t = s2.t; S.slides[1].txt = s2.txt; S.slides[1].ill = () => `<div class="gsay">${s2.ill}</div>`; }
       /* 점수 슬라이드: 옛 점수 · 「점점 빨라져요」 설명 대신 지금 규칙을 적어요 (없으면 하나 붙여요) */
       const sc = { ill: () => `<div class="gsay">⭐ 한 판 해결 <b>+${d.pts}점</b> (3번 이어서 성공하면 <b>+${d.pts + 4}점</b>)<br>💥 실수하면 <b>−4점</b></div>`, txt: `틀리면 도움말을 보고 한 번 더 해 볼 수 있어요. 또 틀리면 풀이를 보여 주고 다음 판으로 넘어가요. ${Lx.dur}초 동안 60점을 넘기면 악당이 물러나요!` };
@@ -12492,6 +12549,111 @@ html.sv140 body.sv140-bplay.svsl-port #s2body .ytab td.yc small{display:none}
   window.MG4 = { G, act: (id, v, o) => { const g = G[id]; if (g) act(g, v, o); } };
 
   /* ================= 1단원 ================= */
+  /* ===== v153: 4-1-1-2 ~ 4-1-1-5 옛 미니게임 5종 → 직접 조작 ===== */
+  const HD = '영일이삼사오육칠팔구';
+  const rd4 = n => { let s = ''; [[1000, '천'], [100, '백'], [10, '십'], [1, '']].forEach(([v, u]) => { const d = Math.floor(n / v) % 10; if (d) s += (d === 1 && u ? '' : HD[d]) + u; }); return s; };
+  const readKo = n => { const out = []; [[1e12, '조'], [1e8, '억'], [1e4, '만'], [1, '']].forEach(([v, u]) => { const g = Math.floor(n / v) % 10000; if (!g) return; out.push((u === '만' && g === 1 ? '' : rd4(g)) + u); }); return out.join(' ') || '영'; };
+  const bk = s => { s = String(s).replace(/<[^>]+>/g, '').trim(); if (/[만억]$/.test(s)) return true; if (/조$/.test(s)) return false; if (/[천백십]$/.test(s)) return /[백십]$/.test(s) ? true : true; const m = s.match(/(\d)$/); if (m) return bat(+m[1]); return /[일삼육칠팔]$/.test(s); };
+  const jE = s => bk(s) ? '은' : '는', jI = s => bk(s) ? '이' : '가';
+  const PL8 = ['천만', '백만', '십만', '만', '천', '백', '십', '일'];
+  /* 4-1-1-2 tilt — 읽어 준 수가 되게 숫자 다트를 자리 칸에 꽂기 */
+  def('tilt', '삐딱이 자릿값 다트', { title: '🎯 삐딱이의 자릿값 다트판', help: '읽어 준 수가 되도록 숫자 다트를 끌어 알맞은 자리 칸에 꽂아요',
+    gen() { const n = RI(6, 8); let ds; do { ds = [RI(1, 9)]; for (let k = 1; k < n; k++) ds.push(Math.random() < .38 ? 0 : RI(1, 9)); } while (ds.filter(d => d === 0).length < 2 || ds.filter(d => d === 0).length > 4);
+      const ans = +ds.join(''); return { ans, ds, s: Array(8).fill(null) }; },
+    view(r) { return `<div class="m4q">🗣 “<b>${readKo(r.ans)}</b>”${bk(readKo(r.ans)) ? '을' : '를'} 수로 나타내요</div>
+      <div class="m4dart">${PL8.map((p, i) => `<div class="m4dsl ${r.s[i] != null ? 'on' : ''}" data-dz="mg4z" data-i="${i}" ${r.s[i] != null ? `data-m4="cl:${i}"` : ''}><small>${p}</small><b>${r.s[i] != null ? r.s[i] : ''}</b></div>`).join('')}</div>
+      <div class="m4darts">${'0123456789'.split('').map(k => tok(k, 'dartk', `<i>🎯</i><b>${k}</b>`)).join('')}</div>
+      <div class="m4row">${btn('zero', '0️⃣ 빈 자리는 0', 'sub')}${btn('clr', '↩ 모두 빼기', 'sub', r.s.every(v => v == null))}${btn('ok', '🎯 다 꽂았어요', 'ok')}</div><p class="m4hint">숫자 다트를 끌어 자리 칸에 꽂아요 · 꽂은 다트를 누르면 빠져요 · 만 단위로 끊어 읽어요</p>`; },
+    on: { put(r, x, a) { const p = x.split('|'), v = +p[0], i = +p[1]; if (!(i >= 0 && i < 8) || isNaN(v)) return; r.s[i] = v; a.pop(); },
+      tap(r) { r.tip = '✋ 숫자 다트를 잡아 자리 칸까지 끌어다 꽂아요.'; },
+      cl(r, x, a) { r.s[+x] = null; a.pop(); }, clr(r) { r.s = Array(8).fill(null); },
+      zero(r) { const f = r.s.findIndex(v => v != null); if (f < 0) { r.tip = '먼저 가장 높은 자리에 숫자 다트를 꽂아요.'; return; } for (let i = f; i < 8; i++) if (r.s[i] == null) r.s[i] = 0; },
+      ok(r, x, a) { const f = r.s.findIndex(v => v != null); if (f < 0) { r.tip = '숫자 다트를 자리 칸에 꽂아요.'; return; } if (r.s.slice(f).some(v => v == null)) { r.tip = '가운데 빈 자리가 있어요. 그 자리에 들어갈 숫자가 없으면 0을 꽂아요.'; return; }
+        const got = +r.s.slice(f).join(''), ex = `“${readKo(r.ans)}” → <b>${r.ans}</b> (${PL8[8 - String(r.ans).length]}의 자리부터 ${String(r.ans).length}자리 수)`;
+        if (got === r.ans) return a.end(true, ex);
+        const A = String(r.ans).padStart(8, ' '), B = String(got).padStart(8, ' '); let w = 0; while (w < 8 && A[w] === B[w]) w++;
+        const msg = A.trim().length !== B.trim().length ? `자리 수가 달라요. 가장 높은 자리는 ${PL8[8 - A.trim().length]}의 자리예요. 만 단위로 끊어 다시 읽어 봐요.` : `${PL8[w]}의 자리 숫자를 다시 봐요.`;
+        a.miss(r, msg, ex, `“${readKo(r.ans)}” → ${got}(으)로 씀 (바른 수 ${r.ans})`); } },
+    auto(r) { const s = String(r.ans), o = []; for (let k = 0; k < s.length; k++) o.push('put:' + s[k] + '|' + (8 - s.length + k)); return o.concat(['ok']); } },
+    { name: '자릿값 다트판', gt: '🎯 자릿값 다트판', sub: '읽어 준 수(“삼백사만 이천”)가 되도록 <b>숫자 다트를 끌어</b> 천만·백만·십만·만·천·백·십·일 칸에 꽂아요. 빈 자리는 0!', goal: '75초 · 다트로 수 만들기',
+      g: '삐딱이가 수를 소리 내어 읽어 줘요. 숫자 다트를 손가락으로 끌어 알맞은 자리 칸에 꽂고 「다 꽂았어요」를 눌러요. 읽지 않은 자리에는 0을 꽂아요(「빈 자리는 0」 단추).', ill: '“삼백사만 이천” → 백만 <b>3</b> · 십만 <b>0</b> · 만 <b>4</b> · 천 <b>2</b> · 백 0 · 십 0 · 일 0 → <b>3042000</b>' });
+  /* 4-1-1-3 tetris — 수 블록을 끌어 맨 앞 단위(조·억·만·일) 기둥에 쌓기 */
+  const COL4 = [['조', 1e12], ['억', 1e8], ['만', 1e4], ['일', 1]];
+  const sp4 = n => String(n).replace(/\B(?=(\d{4})+(?!\d))/g, '<i class="sp"></i>');
+  const topCol = n => n >= 1e12 ? 0 : n >= 1e8 ? 1 : n >= 1e4 ? 2 : 3;
+  def('tetris', '억·조 자릿수 테트리스', { title: '🧱 억·조 블록 쌓기', help: '수 블록을 끌어 맨 앞 숫자의 단위(조·억·만·일) 기둥에 쌓아요',
+    gen() { const cols = SH([0, 1, 2, 3]).slice(0, 3), cards = cols.map(c => { const base = COL4[c][1]; let v; if (c === 3) v = RI(100, 9999); else { const top = c === 0 ? PK([RI(1, 9), RI(10, 99)]) : PK([RI(1, 9), RI(10, 99), RI(100, 9999)]); v = top * base + (Math.random() < .6 ? RI(1, 9) * base / 10 : 0); } return { v: Math.round(v), c }; });
+      return { cards: SH(cards).map((x, i) => Object.assign(x, { i, done: false })), stack: [[], [], [], []] }; },
+    view(r) { return `<div class="m4q">🧱 블록에 적힌 수의 <b>맨 앞 숫자가 어느 단위</b>인지 보고 기둥에 쌓아요</div>
+      <div class="m4tet">${COL4.map((c, i) => `<div class="m4tcol" data-dz="mg4z" data-i="${i}"><div class="stk">${r.stack[i].map(v => `<span>${ko(v)}</span>`).join('')}</div><b>${c[0]}</b></div>`).join('')}</div>
+      <div class="m4tcards">${r.cards.filter(x => !x.done).map(x => tok(x.i, 'tblk', `<b>${sp4(x.v)}</b>`)).join('')}</div><p class="m4hint">블록을 손가락으로 끌어 기둥에 놓아요 · 일의 기둥은 만보다 작은 수</p>`; },
+    on: { put(r, x, a) { const p = x.split('|'), cd = r.cards[+p[0]], col = +p[1]; if (!cd || cd.done || !(col >= 0 && col < 4)) return; const ex = `${sp4(cd.v).replace(/<i class="sp"><\/i>/g, ' ')} = <b>${ko(cd.v)}</b> → 맨 앞 숫자는 <b>${COL4[cd.c][0]}</b>${cd.c === 3 ? '(만보다 작은 수)' : '의 자리 쪽'}`;
+        if (col === cd.c) { cd.done = true; r.stack[col].push(cd.v); a.pop(); if (r.cards.every(y => y.done)) a.end(true, '모든 블록을 알맞은 기둥에 쌓았어요! ' + r.cards.map(y => ko(y.v)).join(' · ')); return; }
+        a.miss(r, `${String(cd.v).length}자리 수예요. 오른쪽부터 네 자리씩 끊어 일 · 만 · 억 · 조를 붙여 읽어 봐요.`, ex, `${cd.v} 블록을 ${COL4[col][0]} 기둥에 놓음 (바른 기둥 ${COL4[cd.c][0]})`); },
+      tap(r) { r.tip = '✋ 블록을 잡아 기둥 위까지 끌어다 놓아요.'; } },
+    auto(r) { return r.cards.map(x => 'put:' + x.i + '|' + x.c); } },
+    { name: '억·조 블록 쌓기', sub: '수 블록을 <b>손가락으로 끌어</b> 맨 앞 숫자의 단위(조·억·만·일) 기둥에 쌓아요. 네 자리씩 끊어 읽으면 보여요!', goal: '60초 · 단위 기둥에 쌓기',
+      g: '블록에 적힌 수를 오른쪽부터 네 자리씩 끊어 읽어요. 맨 앞 숫자가 조·억·만 가운데 어느 단위에 있는지 보고, 블록을 끌어 그 기둥에 놓아요. 만보다 작은 수는 「일」 기둥이에요.', ill: '<b>5 2000 0000 0000</b> → 5조 2000억 → <b>조</b> 기둥', gt: '🧱 억·조 블록 쌓기',
+      s3: { t: '3. 🔎 수학 비밀 — 맨 앞 단위 찾기', txt: '숫자로 쓴 수는 오른쪽부터 네 자리씩 끊어 만 · 억 · 조를 찾아요. 수를 읽을 때 가장 먼저 나오는 단위가 맨 앞 단위예요.', ill: '<b>3 4500 0000 0000</b> → 네 자리 묶음이 4개 → 가장 큰 단위는 <b>조</b> → 조 기둥!', pr: ['<b>7200 0000 0000</b>은 어느 기둥에 쌓을까요?', ['조 기둥', '억 기둥', '만 기둥', '일 기둥'], 1, '7200 0000 0000 = 7200억 → 맨 앞 숫자가 억의 단위에 있어요.'] } });
+  /* 4-1-1-3 tycoon — 1조·1000억·100억 묶음을 끌어 계산대에 올려 딱 맞게 내기 */
+  const BUN = [[1e12, '1조'], [1e11, '1000억'], [1e10, '100억']];
+  def('tycoon', '우주 탐사 예산 타이쿤', { title: '🚀 우주 탐사 예산 결제', help: '1조 · 1000억 · 100억 묶음을 끌어 계산대에 올려 요청한 금액을 딱 맞게 내요',
+    gen() { let a, b, c; do { a = RI(0, 3); b = RI(0, 4); c = RI(0, 4); } while ([a, b, c].filter(Boolean).length < 2 || a + b + c > 9 || a + b + c < 4); const need = a * 1e12 + b * 1e11 + c * 1e10; return { need, cur: 0, put: [], what: PK(['우주 정거장 짓기', '탐사 로봇 만들기', '로켓 연료 사기', '달 기지 전기 공사', '망원경 설치']) }; },
+    view(r) { return `<div class="m4q">🧾 「${r.what}」 예산 요청서: <b>${ko(r.need)} 원</b></div>
+      <div class="m4pay"><div class="m4till ${r.cur === r.need ? 'full' : ''}" data-dz="mg4z" data-i="till"><div class="amt"><small>계산대에 올린 돈</small><b>${r.cur ? ko(r.cur) : 0} 원</b></div>
+        <div class="in">${r.put.length ? r.put.map((v, i) => `<u class="b${v}" data-m4="rm:${i}">${BUN.find(b => b[0] === v)[1]}</u>`).join('') : '<em>묶음을 여기로 끌어 올려요</em>'}</div></div>
+        <div class="m4buns">${BUN.map(b => tok(b[0], 'bun b' + b[0], `<i>💰</i><b>${b[1]}</b><small>원 묶음</small>`)).join('')}</div></div>
+      <div class="m4row">${btn('un', '↩ 방금 올린 묶음 내리기', 'sub', !r.put.length)}</div><p class="m4hint">묶음을 손가락으로 끌어 계산대에 올려요 · 올린 묶음을 누르면 내려와요 · 넘치면 실수</p>`; },
+    on: { put(r, x, a) { const p = x.split('|'), v = +p[0]; if (p[1] !== 'till' || !BUN.some(b => b[0] === v)) return;
+        const ex = `${ko(r.need)} 원 = ${BUN.map(b => { const k = Math.floor(r.need / b[0]) % 10; return k ? `${b[1]} ${k}묶음` : ''; }).filter(Boolean).join(' + ')}`;
+        if (r.cur + v > r.need) return a.miss(r, `${BUN.find(b => b[0] === v)[1]}을 더 올리면 요청한 금액을 넘어요! 지금 ${r.cur ? ko(r.cur) : 0} 원이에요. 모자란 돈이 얼마인지 다시 생각해 봐요.`, ex, `${ko(r.need)} 원을 내다가 ${r.cur ? ko(r.cur) : 0} 원일 때 ${BUN.find(b => b[0] === v)[1]}을 더 올려 넘침`);
+        r.cur += v; r.put.push(v); a.pop(); if (r.cur === r.need) a.end(true, '딱 맞게 결제했어요! ' + ex); },
+      tap(r) { r.tip = '✋ 돈 묶음을 잡아 계산대까지 끌어 올려요.'; },
+      rm(r, x, a) { const i = +x; if (r.put[i] == null) return; r.cur -= r.put[i]; r.put.splice(i, 1); a.pop(); },
+      un(r, x, a) { if (r.put.length) { r.cur -= r.put.pop(); a.pop(); } } },
+    auto(r) { const o = []; let n = r.need; BUN.forEach(b => { while (n >= b[0]) { o.push('put:' + b[0] + '|till'); n -= b[0]; } }); return o; } },
+    { name: '우주 탐사 예산 결제', sub: '예산 요청서의 금액만큼 <b>1조 · 1000억 · 100억 묶음을 끌어</b> 계산대에 올려요. 넘치면 실수!', goal: '75초 · 딱 맞게 결제하기',
+      g: '요청서의 금액을 조 · 억으로 나누어 읽어요. 1조 묶음, 1000억 묶음, 100억 묶음을 몇 개씩 올리면 되는지 생각하고, 손가락으로 끌어 계산대에 올려요. 잘못 올린 묶음은 누르면 내려와요.', ill: '<b>2조 3100억 원</b> = 1조 2묶음 + 1000억 3묶음 + 100억 1묶음', gt: '🚀 우주 탐사 예산 결제',
+      s3: { t: '3. 🔎 수학 비밀 — 큰 묶음부터 세기', txt: '가장 큰 묶음으로 먼저 채우고, 남은 금액을 다음 묶음으로 채우면 묶음을 가장 적게 써요.', ill: '3조 4200억 = 1조 <b>3</b>묶음 + 1000억 <b>4</b>묶음 + 100억 <b>2</b>묶음', pr: ['<b>2조 300억 원</b>을 낼 때 1000억 묶음은 몇 개 필요할까요?', ['0개', '3개', '30개', '2개'], 0, '2조 300억 = 1조 2묶음 + 100억 3묶음 → 1000억 묶음은 필요 없어요.'] } });
+  /* 4-1-1-4 snake — 판 위의 수를 뛰어 세기 순서대로 손가락으로 그어 잇기 */
+  const STEPS = [1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12];
+  const adj4 = (p, q) => Math.abs((p % 4) - (q % 4)) + Math.abs(Math.floor(p / 4) - Math.floor(q / 4)) === 1;
+  def('snake', '뛰어 세기 스네이크', { title: '🐍 뛰어 세기 수 길 잇기', help: '출발 칸에서 손가락을 떼지 않고, 규칙대로 뛰어 센 수를 차례로 그어 이어요',
+    gen() { const s = PK(STEPS), dir = Math.random() < .3 ? -1 : 1, a = (RI(1, 9) * 10 + RI(0, 9)) * s + (dir < 0 ? 6 * s : 0); const ex = [0, 1, 2, 3, 4].map(k => a + k * s * dir);
+      let path; for (;;) { path = [RI(0, 15)]; while (path.length < 5) { const l = path[path.length - 1], nb = [l - 4, l + 4, l % 4 ? l - 1 : -1, l % 4 < 3 ? l + 1 : -1].filter(q => q >= 0 && q < 16 && !path.includes(q)); if (!nb.length) break; path.push(PK(nb)); } if (path.length === 5) break; }
+      const val = Array(16).fill(null); path.forEach((c, k) => val[c] = ex[k]);
+      const wrong = k => { const opts = [a + k * s * dir * 10, a + k * s * dir + s * 10, a + k * (s / 10) * dir, a + (k + 1) * s * dir + s / 10 * PK([1, 2, 5]), a - k * s * dir, a + k * s * dir * 2]; return PK(opts.filter(v => v > 0 && Number.isInteger(v) && !ex.includes(v))); };
+      for (let c = 0; c < 16; c++) if (val[c] == null) { let v, t = 0; do { v = wrong(RI(1, 4)); } while ((v == null || val.includes(v)) && ++t < 30); val[c] = v != null ? v : a + RI(5, 9) * s * dir * 10 + s / 10; }
+      return { s, dir, ex, val, start: path[0], sol: path, p: [path[0]], lock: false }; },
+    view(r) { return `<div class="m4q">🐍 <b>${ko(r.ex[0])}</b>에서 출발해 <b>${ko(r.s)}씩 ${r.dir < 0 ? '거꾸로 ' : ''}뛰어 세기</b> — 네 번 뛰어 이어요</div>
+      <div class="m4path" data-m4drag="path">${r.val.map((v, c) => { const k = r.p.indexOf(c); return `<div class="m4pc ${c === r.start ? 'st' : ''} ${k >= 0 ? 'on' : ''}">${k >= 0 ? `<em>${k + 1}</em>` : ''}<b>${ko(v)}</b></div>`; }).join('')}</div>
+      <p class="m4hint">출발 칸(⭐)에서 시작해 옆 칸(위·아래·왼쪽·오른쪽)으로 손가락을 그어요 · 한 칸 뒤로 그으면 지워져요 · ${r.p.length - 1}/4번 뛰었어요</p>`; },
+    on: { path(r, o, a) { const col = cl(Math.floor(o.fx * 4), 0, 3), row = cl(Math.floor((1 - o.fy) * 4), 0, 3), c = row * 4 + col; if (o.first) { r.lock = false; r.lockTip = ''; } if (r.lock) { r.tip = r.lockTip || ''; return; } step(r, c, a, o.first); },
+      go(r, x, a) { step(r, +x, a, false); }, tap(r) {} },
+    auto(r) { return r.sol.slice(1).map(c => 'go:' + c); } },
+    { name: '뛰어 세기 수 길 잇기', sub: '출발 수에서 <b>규칙대로 뛰어 센 수</b>를 찾아 손가락으로 차례로 그어 이어요. 엉뚱한 수에 닿으면 처음부터!', goal: '60초 · 규칙대로 길 잇기',
+      g: '출발 칸(⭐)의 수와 뛰어 세는 규칙(○씩, 거꾸로)을 보고, 다음 수가 적힌 옆 칸으로 손가락을 그어요. 네 번 뛰면 길이 완성돼요. 어느 자리 숫자가 하나씩 바뀌는지 살펴요.', ill: '<b>10만씩</b> 뛰어 세기: 325만 → <b>335만</b> → 345만 → … (십만의 자리 숫자가 1씩 커져요)', gt: '🐍 뛰어 세기 수 길 잇기',
+      s3: { t: '3. 🔎 수학 비밀 — 9 다음은 올림!', txt: '그 자리 숫자가 9에서 1 커지면 0이 되고 바로 윗자리 숫자가 1 커져요. 판 위의 엉뚱한 수는 대부분 이 올림을 빠뜨렸거나 다른 자리가 바뀐 수예요!', ill: '1000억씩: 4조 8000억 ➜ 4조 9000억 ➜ <b>5조</b>', pr: ['2390억에서 <b>10억씩</b> 뛰어 세면 다음 수는?', ['2400억', '2391억', '2490억', '3390억'], 0, '십억의 자리 숫자 9가 1 커지면 0이 되고 백억의 자리 숫자가 1 커져요 → 2400억'] } });
+  function step(r, c, a, first) { const last = r.p[r.p.length - 1]; if (c === last) return; if (r.p.length > 1 && c === r.p[r.p.length - 2]) { r.p.pop(); return; } if (first) return; if (!adj4(last, c) || r.p.includes(c)) return;
+    const want = r.ex[r.p.length], got = r.val[c], ex = `${ko(r.ex[0])}에서 ${ko(r.s)}씩 ${r.dir < 0 ? '거꾸로 ' : ''}뛰어 세면 ${r.ex.map(ko).join(' → ')}`;
+    if (got === want) { r.p.push(c); a.pop(); if (r.p.length === 5) a.end(true, ex); return; }
+    const prev = r.ex[r.p.length - 1]; r.lock = true; r.p = [r.start]; a.miss(r, `${ko(got)}${jE(ko(got))} ${ko(prev)} 다음 수가 아니에요. ${ko(prev)}보다 ${ko(r.s)} ${r.dir < 0 ? '작은' : '큰'} 수를 찾아요. 출발 칸부터 다시!`, ex, `${ko(r.s)}씩 ${r.dir < 0 ? '거꾸로 ' : ''}뛰어 세기에서 ${ko(got)}(으)로 감 (바른 수 ${ko(want)})`); r.lockTip = r.tip; }
+  /* 4-1-1-5 bubble — 수 풍선을 끌어 수직선의 알맞은 눈금에 꽂기 */
+  const LINES = [[0, 1e7], [1e8, 1e7], [0, 1e8], [3e8, 1e8], [5e7, 1e6], [0, 1e11], [1e12, 1e11], [2e9, 1e8]];
+  def('bubble', '큰 수 버블 팝', { title: '🎈 수직선 풍선 꽂기', help: '수 풍선을 끌어 수직선의 알맞은 눈금에 꽂아요 · 오른쪽으로 갈수록 큰 수',
+    gen() { const L = PK(LINES), js = SH([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3); return { a0: L[0], u: L[1], b: js.map((j, i) => ({ i, j, v: L[0] + j * L[1], at: null })) }; },
+    view(r) { const lab = j => j === 0 || j === 10 || j === 5 ? ko(r.a0 + j * r.u) : null;
+      return `<div class="m4q">🎈 풍선을 끌어 수직선의 알맞은 눈금에 꽂아요 · 눈금 한 칸은 얼마일까요?</div>
+      <div class="m4bl"><div class="ln"></div>${Array.from({ length: 11 }, (_, j) => { const on = r.b.find(x => x.at === j); return `<div class="tk ${j % 5 === 0 ? 'big' : ''}" style="left:calc(var(--pad,40px) + (100% - 2 * var(--pad,40px)) * ${j / 10})" data-dz="mg4z" data-i="${j}">${on ? `<span class="bal c${on.i}">🎈<b>${ko(on.v)}</b></span>` : ''}<i></i>${lab(j) ? `<em>${lab(j)}</em>` : ''}</div>`; }).join('')}</div>
+      <div class="m4bals">${r.b.filter(x => x.at == null).map(x => tok(x.i, 'balt c' + x.i, `<i>🎈</i><b>${ko(x.v)}</b>`)).join('')}</div><p class="m4hint">풍선을 손가락으로 끌어 눈금 위에 놓아요 · 오른쪽에 있을수록 큰 수예요</p>`; },
+    on: { put(r, x, a) { const p = x.split('|'), b = r.b[+p[0]], j = +p[1]; if (!b || b.at != null || !(j >= 0 && j <= 10)) return; const ex = `눈금 한 칸은 ${ko(r.u)} → ${r.b.slice().sort((p, q) => p.v - q.v).map(y => ko(y.v)).join(' &lt; ')}`;
+        if (j === b.j) { b.at = j; a.pop(); if (r.b.every(y => y.at != null)) a.end(true, ex + ' · 가장 큰 수는 <b>' + ko(Math.max(...r.b.map(y => y.v))) + '</b>'); return; }
+        a.miss(r, `${ko(b.v)}${jE(ko(b.v))} 그 눈금이 아니에요. 양 끝의 수를 보고 눈금 한 칸이 얼마인지 먼저 알아내요.`, ex, `수직선(${ko(r.a0)}~${ko(r.a0 + 10 * r.u)})에서 ${ko(b.v)} 풍선을 ${ko(r.a0 + j * r.u)} 자리에 꽂음`); },
+      tap(r) { r.tip = '✋ 풍선을 잡아 수직선 눈금 위까지 끌어다 놓아요.'; } },
+    auto(r) { return r.b.map(x => 'put:' + x.i + '|' + x.j); } },
+    { name: '수직선 풍선 꽂기', sub: '수 풍선을 <b>끌어</b> 수직선의 알맞은 눈금에 꽂아요. 오른쪽에 꽂힌 풍선일수록 큰 수!', goal: '60초 · 눈금에 풍선 꽂기',
+      g: '수직선 양 끝의 수를 보고 눈금 한 칸이 얼마인지 먼저 알아내요. 풍선을 손가락으로 끌어 그 수의 눈금 위에 놓아요. 세 풍선을 다 꽂으면 어느 수가 가장 큰지 한눈에 보여요.', ill: '0 ~ 1억, 10칸 → 한 칸은 <b>1000만</b> → 7000만은 일곱째 눈금', gt: '🎈 수직선 풍선 꽂기',
+      s3: { t: '3. 🔎 수학 비밀 — 눈금 한 칸 알아내기', txt: '양 끝 수의 차를 칸 수로 나누면 눈금 한 칸의 크기예요. 수직선에서는 오른쪽에 있을수록 큰 수예요.', ill: '1억 ~ 2억, 10칸 → 1억 ÷ 10 = <b>1000만</b>', pr: ['0부터 1조까지를 10칸으로 나눈 수직선에서 눈금 한 칸은 얼마일까요?', ['1000억', '100억', '1조', '10억'], 0, '1조를 10칸으로 나누면 한 칸은 1000억이에요.'] } });
   /* 4-1-1-1 fish — 물고기가 말하는 수를 수직선에서 찾아, 찌를 끌어다 놓고 낚기 (눈금 한 칸: 1000 · 100 · 10 · 1) */
   const SEA = [[0, 1000], [9000, 100], [9900, 10], [9990, 1]], ie = n => bat(n) ? '이에요' : '예요';
   def('fish', '10000 낚시터', { title: '🎣 뒤죽이의 10000 낚시터', help: '물고기가 말하는 수를 수직선에서 찾아, 찌를 끌어다 놓고 낚아요',
