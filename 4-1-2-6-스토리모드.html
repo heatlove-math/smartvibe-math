@@ -5858,8 +5858,8 @@ function protG(o) {
     s += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#075985" stroke-width="${d % 10 ? .8 : 1.4}"/>`;
     if (d % 10 === 0 && (k >= .62 || d % 30 === 0)) {
       const [ox, oy] = pt(cx, cy, R - (o.big ? 22 : 25 * k), a), [ix, iy] = pt(cx, cy, R - (o.big ? 39 : 43 * k), a), tr = (x, y) => `transform="rotate(${f1(90 - a)} ${f1(x)} ${f1(y)})"`;
-      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${o.big && 180 - d >= 100 ? 'textLength="17" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ox, oy)}>${180 - d}</text>`;
-      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${o.big && d >= 100 ? 'textLength="14.5" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ix, iy)}>${d}</text>`;
+      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${o.big && 180 - d >= 100 ? 'textLength="' + f1(17 * R / 140) + '" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ox, oy)}>${180 - d}</text>`;
+      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${o.big && d >= 100 ? 'textLength="' + f1(14.5 * R / 140) + '" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ix, iy)}>${d}</text>`;
     }
   }
   s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="3.5" fill="#0c4a6e"/><line x1="${f1(cx)}" y1="${f1(cy - 7)}" x2="${f1(cx)}" y2="${f1(cy + 7)}" stroke="#0c4a6e" stroke-width="1.2" transform="rotate(${f1(90 - rot)} ${f1(cx)} ${f1(cy)})"/>`;
@@ -6438,7 +6438,7 @@ function labMeasStage(o) {
   const n = o.angs.length, T = labTot(n), labs = LABS.slice(0, n);
   return { t: o.t, hint: '✋ 각도기의 <b>중심</b> 손잡이를 꼭짓점으로, <b>밑금 돌리기</b> 손잡이로 밑금을 한 변에 맞춰요',
     q: o.q || `각도기를 끌어 <b>${labs.join('·')}</b>의 각을 하나씩 재어 기록해요. 다 재면 ${labNK(n)}의 크기를 더해 봐요.`,
-    init: () => ({ angsV: o.angs, labs, got: {}, poly: { pts: labShape(o.angs, { x: 150, y: 158, w: 228, h: 168 }), meas: true, labs, show: (i, a, L) => L.got[i] != null ? L.got[i] + '°' : '?' }, prot: { c: [456, 160], rot: 270, R: 140 } }),
+    init: () => ({ angsV: o.angs, labs, got: {}, poly: { pts: labShape(o.angs, { x: 200, y: 108, w: 200, h: 150 }), meas: true, labs, show: (i, a, L) => L.got[i] != null ? L.got[i] + '°' : '?' }, prot: { c: [130, 160], rot: 0, R: 125 } }),
     note: L => `<div class="labrow">${labs.map((x, i) => `<span class="labchip ${L.got[i] != null ? 'on' : ''}">${x} ${L.got[i] != null ? L.got[i] + '°' : '?'}</span>`).join('<b>+</b>')}<b>=</b><span class="labchip sum">${L.won ? T + '°' : Object.keys(L.got).length === n ? '?' : '…'}</span></div>`,
     kp: L => { if (Object.keys(L.got).length === n) return { title: `잰 ${labNK(n)}을 모두 더하면? <b>${labs.map(x => L.got[labs.indexOf(x)] + '°').join(' + ')}</b>` };
       const i = labKpPick(L); if (i == null) return { title: '각도기 중심을 꼭짓점에, 밑금을 한 변에 맞추면 입력할 수 있어요.', dis: true };

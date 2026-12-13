@@ -5825,8 +5825,8 @@ function protG(o) {
     s += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#075985" stroke-width="${d % 10 ? .8 : 1.4}"/>`;
     if (d % 10 === 0 && (k >= .62 || d % 30 === 0)) {
       const [ox, oy] = pt(cx, cy, R - (o.big ? 22 : 25 * k), a), [ix, iy] = pt(cx, cy, R - (o.big ? 39 : 43 * k), a), tr = (x, y) => `transform="rotate(${f1(90 - a)} ${f1(x)} ${f1(y)})"`;
-      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${o.big && 180 - d >= 100 ? 'textLength="17" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ox, oy)}>${180 - d}</text>`;
-      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${o.big && d >= 100 ? 'textLength="14.5" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ix, iy)}>${d}</text>`;
+      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${o.big && 180 - d >= 100 ? 'textLength="' + f1(17 * R / 140) + '" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ox, oy)}>${180 - d}</text>`;
+      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${o.big && d >= 100 ? 'textLength="' + f1(14.5 * R / 140) + '" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ix, iy)}>${d}</text>`;
     }
   }
   s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="3.5" fill="#0c4a6e"/><line x1="${f1(cx)}" y1="${f1(cy - 7)}" x2="${f1(cx)}" y2="${f1(cy + 7)}" stroke="#0c4a6e" stroke-width="1.2" transform="rotate(${f1(90 - rot)} ${f1(cx)} ${f1(cy)})"/>`;
