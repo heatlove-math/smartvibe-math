@@ -5813,7 +5813,7 @@ const DND = (() => {
    ===================================================================== */
 /* ---------- 각도기 그리기 (안쪽 눈금: 오른쪽 0 · 바깥쪽 눈금: 왼쪽 0) ---------- */
 function protG(o) {
-  const [cx, cy] = o.c, R = o.R || 150, rot = o.rot || 0, k = R / 150, fs = Math.max(7, Math.round(10.5 * k));
+  const [cx, cy] = o.c, R = o.R || 150, rot = o.rot || 0, k = R / 150, fs = o.big ? 13 : Math.max(7, Math.round(10.5 * k));
   let s = `<g class="prot" opacity="${o.op == null ? 1 : o.op}" pointer-events="none">`;
   s += `<path d="${secD(cx, cy, R, rot, rot + 180)}" fill="${o.fill || 'rgba(186,230,253,.55)'}" stroke="${o.al ? '#16a34a' : '#0284c7'}" stroke-width="${o.al ? 3 : 2}"/>`;
   s += `<path d="${secD(cx, cy, R * .22, rot, rot + 180)}" fill="rgba(255,255,255,.75)" stroke="#7dd3fc"/>`;
@@ -5824,9 +5824,9 @@ function protG(o) {
     const a = rot + d, L = (d % 10 ? (d % 5 ? 5 : 9) : 15) * k, [x1, y1] = pt(cx, cy, R, a), [x2, y2] = pt(cx, cy, R - L, a);
     s += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#075985" stroke-width="${d % 10 ? .8 : 1.4}"/>`;
     if (d % 10 === 0 && (k >= .62 || d % 30 === 0)) {
-      const [ox, oy] = pt(cx, cy, R - 25 * k, a), [ix, iy] = pt(cx, cy, R - 43 * k, a), tr = (x, y) => `transform="rotate(${f1(90 - a)} ${f1(x)} ${f1(y)})"`;
-      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${tr(ox, oy)}>${180 - d}</text>`;
-      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${tr(ix, iy)}>${d}</text>`;
+      const [ox, oy] = pt(cx, cy, R - (o.big ? 22 : 25 * k), a), [ix, iy] = pt(cx, cy, R - (o.big ? 39 : 43 * k), a), tr = (x, y) => `transform="rotate(${f1(90 - a)} ${f1(x)} ${f1(y)})"`;
+      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${o.big && 180 - d >= 100 ? 'textLength="17" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ox, oy)}>${180 - d}</text>`;
+      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${o.big && d >= 100 ? 'textLength="14.5" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ix, iy)}>${d}</text>`;
     }
   }
   s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="3.5" fill="#0c4a6e"/><line x1="${f1(cx)}" y1="${f1(cy - 7)}" x2="${f1(cx)}" y2="${f1(cy + 7)}" stroke="#0c4a6e" stroke-width="1.2" transform="rotate(${f1(90 - rot)} ${f1(cx)} ${f1(cy)})"/>`;
@@ -5850,7 +5850,7 @@ function protFig(deg, mode, o = {}) {
 /* ---------- 끌 수 있는 각도기: 중심(옮기기) · 밑금 끝(돌리기) ---------- */
 const PRO = {
   html(P, R, al) { const kr = endP(P.c, P.rot, R + 16), dn = (q, k) => { const e = endP(q, P.rot - 90, k); return [e[0], e[1] + 4]; };
-    return protG({ c: P.c, R, rot: P.rot, al: !!al, op: .92 }) + knob(P.c, P.ck || 'pc', '#0284c7', '중심', dn(P.c, 26)) + knob(kr, P.rk || 'pr', '#0284c7', '밑금 돌리기', dn(kr, 26)); },
+    return protG({ c: P.c, R, rot: P.rot, al: !!al, op: .92, big: R >= 120 }) + knob(P.c, P.ck || 'pc', '#0284c7', '중심', dn(P.c, 26)) + knob(kr, P.rk || 'pr', '#0284c7', '밑금 돌리기', dn(kr, 26)); },
   drag(P, h, p, ang) {
     if (h === (P.ck || 'pc')) { P.c = ang && dist(p, ang.v) < 20 ? ang.v.slice() : p; return; }
     let a = snapTo(angOf(P.c, p), 1);
@@ -11165,7 +11165,7 @@ avatar = function (key, px, pose) { return V_ALIAS[key] ? vFace(key, px, pose) :
   kpHTML = function (owner, val, dis) { if (!dis) OWN = owner; else if (OWN === owner) OWN = null;
     return `<div class="kpwrap prw ${dis ? 'dis' : ''}"><div class="kpval ${dis ? 'dis' : ''}">${val ? esc(val) : '?'}<span>°</span></div><div class="prtip">${dis ? '각도기를 먼저 바르게 대요' : '👆 각도기에서 <b>각의 다른 변이 지나는 눈금</b>을 눌러 읽어요<br><small>0에서 시작한 쪽 눈금(<span style="color:#be123c">안쪽 빨강</span> / <span style="color:#0c4a6e">바깥쪽 파랑</span>)을 골라요</small>'}</div><button class="kpb ok prok" data-an="kp" data-v="${owner}:ok" ${dis || !val ? 'disabled' : ''}>✔ 이 값으로 기록</button></div><div class="kpclassic" data-own="${owner}">${_kp(owner, val, dis)}</div>`; };
   /* 각도기로 재는 때만 눈금 읽기, 계산·어림 칸은 원래 자판 */
-  const mode = () => document.querySelectorAll('.kpclassic').forEach(c => { const box = c.closest('.svsl-tc') || document, prot = !!box.querySelector('g.prot[data-c]'), ctx = (c.parentElement && c.parentElement.textContent || '') + ' ' + ((c.parentElement && c.parentElement.previousElementSibling && c.parentElement.previousElementSibling.textContent) || ''), meas = prot && /각도기|잰|재어|읽/.test(ctx) && !/더하|합|빼|차|어림|\?\)은|나머지/.test(ctx), pr = c.previousElementSibling;
+  const mode = () => document.querySelectorAll('.kpclassic').forEach(c => { const box = c.closest('.svsl-tc') || document, prot = !!box.querySelector('g.prot[data-c]'), ctx = (c.parentElement && c.parentElement.textContent || '') + ' ' + ((c.parentElement && c.parentElement.previousElementSibling && c.parentElement.previousElementSibling.textContent) || ''), allGot = c.dataset.own === 'lab' && typeof LB !== 'undefined' && LB && LB.got && LB.angsV && Object.keys(LB.got).length >= LB.angsV.length, meas = !allGot && prot && /각도기|잰|재어|읽/.test(ctx) && !/더하|합|빼|차|어림|\?\)은|나머지/.test(ctx), pr = c.previousElementSibling;
     c.style.display = meas ? 'none' : ''; if (pr && pr.classList.contains('prw')) pr.style.display = meas ? '' : 'none'; if (!meas && OWN === c.dataset.own) OWN = null; else if (meas && !pr.classList.contains('dis')) OWN = c.dataset.own; });
   try { new MutationObserver(() => { clearTimeout(mode.t); mode.t = setTimeout(mode, 20); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   const hit = e => { if (!OWN || !KP[OWN]) return; const svg = e.target.closest && e.target.closest('svg'); if (!svg) return; const g = svg.querySelector('g.prot[data-c]'); if (!g) return;

@@ -5846,7 +5846,7 @@ const DND = (() => {
    ===================================================================== */
 /* ---------- 각도기 그리기 (안쪽 눈금: 오른쪽 0 · 바깥쪽 눈금: 왼쪽 0) ---------- */
 function protG(o) {
-  const [cx, cy] = o.c, R = o.R || 150, rot = o.rot || 0, k = R / 150, fs = Math.max(7, Math.round(10.5 * k));
+  const [cx, cy] = o.c, R = o.R || 150, rot = o.rot || 0, k = R / 150, fs = o.big ? 13 : Math.max(7, Math.round(10.5 * k));
   let s = `<g class="prot" opacity="${o.op == null ? 1 : o.op}" pointer-events="none">`;
   s += `<path d="${secD(cx, cy, R, rot, rot + 180)}" fill="${o.fill || 'rgba(186,230,253,.55)'}" stroke="${o.al ? '#16a34a' : '#0284c7'}" stroke-width="${o.al ? 3 : 2}"/>`;
   s += `<path d="${secD(cx, cy, R * .22, rot, rot + 180)}" fill="rgba(255,255,255,.75)" stroke="#7dd3fc"/>`;
@@ -5857,9 +5857,9 @@ function protG(o) {
     const a = rot + d, L = (d % 10 ? (d % 5 ? 5 : 9) : 15) * k, [x1, y1] = pt(cx, cy, R, a), [x2, y2] = pt(cx, cy, R - L, a);
     s += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#075985" stroke-width="${d % 10 ? .8 : 1.4}"/>`;
     if (d % 10 === 0 && (k >= .62 || d % 30 === 0)) {
-      const [ox, oy] = pt(cx, cy, R - 25 * k, a), [ix, iy] = pt(cx, cy, R - 43 * k, a), tr = (x, y) => `transform="rotate(${f1(90 - a)} ${f1(x)} ${f1(y)})"`;
-      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${tr(ox, oy)}>${180 - d}</text>`;
-      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${tr(ix, iy)}>${d}</text>`;
+      const [ox, oy] = pt(cx, cy, R - (o.big ? 22 : 25 * k), a), [ix, iy] = pt(cx, cy, R - (o.big ? 39 : 43 * k), a), tr = (x, y) => `transform="rotate(${f1(90 - a)} ${f1(x)} ${f1(y)})"`;
+      s += `<text x="${f1(ox)}" y="${f1(oy + fs * .36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0c4a6e" ${o.big && 180 - d >= 100 ? 'textLength="17" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ox, oy)}>${180 - d}</text>`;
+      s += `<text x="${f1(ix)}" y="${f1(iy + fs * .36)}" text-anchor="middle" font-size="${fs * .92}" font-weight="900" fill="#be123c" ${o.big && d >= 100 ? 'textLength="14.5" lengthAdjust="spacingAndGlyphs" ' : ''}${tr(ix, iy)}>${d}</text>`;
     }
   }
   s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="3.5" fill="#0c4a6e"/><line x1="${f1(cx)}" y1="${f1(cy - 7)}" x2="${f1(cx)}" y2="${f1(cy + 7)}" stroke="#0c4a6e" stroke-width="1.2" transform="rotate(${f1(90 - rot)} ${f1(cx)} ${f1(cy)})"/>`;
@@ -5883,7 +5883,7 @@ function protFig(deg, mode, o = {}) {
 /* ---------- 끌 수 있는 각도기: 중심(옮기기) · 밑금 끝(돌리기) ---------- */
 const PRO = {
   html(P, R, al) { const kr = endP(P.c, P.rot, R + 16), dn = (q, k) => { const e = endP(q, P.rot - 90, k); return [e[0], e[1] + 4]; };
-    return protG({ c: P.c, R, rot: P.rot, al: !!al, op: .92 }) + knob(P.c, P.ck || 'pc', '#0284c7', '중심', dn(P.c, 26)) + knob(kr, P.rk || 'pr', '#0284c7', '밑금 돌리기', dn(kr, 26)); },
+    return protG({ c: P.c, R, rot: P.rot, al: !!al, op: .92, big: R >= 120 }) + knob(P.c, P.ck || 'pc', '#0284c7', '중심', dn(P.c, 26)) + knob(kr, P.rk || 'pr', '#0284c7', '밑금 돌리기', dn(kr, 26)); },
   drag(P, h, p, ang) {
     if (h === (P.ck || 'pc')) { P.c = ang && dist(p, ang.v) < 20 ? ang.v.slice() : p; return; }
     let a = snapTo(angOf(P.c, p), 1);
@@ -6369,7 +6369,7 @@ GBT.lab = {
       if (h[1] === 'm') { let q = [clampN(p[0], 6, GBW - 6), clampN(p[1], 6, GBH - 6)]; for (const sp of labSnapPts(L)) if (dist(q, sp) < 24) { q = sp.slice(); break; } P.v = q; }
       else { const a = dg(angOf(P.v, p) - (P.sq ? 45 : P.deg / 2)); let best = null, bd = 9; labSnapAngs(L, k).forEach(x => { const d = angDiff(a, x); if (d < bd) { bd = d; best = dg(x); } }); P.a1 = best != null ? best : dg(snapTo(a, 5)); }
       return; }
-    if (h === 'pc' || h === 'pr') { const M = labMeas(L); let A = null, bd = 1e9; M.forEach(x => { const d = dist(h === 'pc' ? p : L.prot.c, x.v); if (d < bd) { bd = d; A = x; } }); PRO.drag(L.prot, h, p, A); return; }
+    if (h === 'pc' || h === 'pr') { const M = labMeas(L); let A = null, bd = 1e9; M.forEach(x => { const d = dist(h === 'pc' ? p : L.prot.c, x.v); if (d < bd) { bd = d; A = x; } }); PRO.drag(L.prot, h, p, A); L.prot.c = [clampN(L.prot.c[0], 0, GBW), clampN(L.prot.c[1], 0, GBH)]; return; }
     if (h.startsWith('pv') && L.poly) { const i = +h.slice(2), G = L.poly, q = [clampN(snapTo(p[0], G.snap || GG), 20, GBW - 20), clampN(snapTo(p[1], G.snap || GG), 20, GBH - 20)], np = G.pts.map((x, j) => j === i ? q : x.slice());
       if (labConvex(np, G.minA || 14)) G.pts = np; return; }
     if (h === 'ry' && L.ray) { const R = L.ray; const mx = R.max || 175, mn = R.min == null ? 5 : R.min; let d = dg(angOf(R.v, p) - R.a1); if (d > mx) d = (d - mx) < (360 - d + mn) ? mx : mn; R.deg = clampN(snapTo(d, R.snap || 5), mn, mx); if (R.onDrag) R.onDrag(L); }
@@ -6438,7 +6438,7 @@ function labMeasStage(o) {
   const n = o.angs.length, T = labTot(n), labs = LABS.slice(0, n);
   return { t: o.t, hint: '✋ 각도기의 <b>중심</b> 손잡이를 꼭짓점으로, <b>밑금 돌리기</b> 손잡이로 밑금을 한 변에 맞춰요',
     q: o.q || `각도기를 끌어 <b>${labs.join('·')}</b>의 각을 하나씩 재어 기록해요. 다 재면 ${labNK(n)}의 크기를 더해 봐요.`,
-    init: () => ({ angsV: o.angs, labs, got: {}, poly: { pts: labShape(o.angs, o.box || { x: 24, y: 28, w: 290, h: 284 }), meas: true, labs, show: (i, a, L) => L.got[i] != null ? L.got[i] + '°' : '?' }, prot: { c: [470, 300], rot: 0, R: 104 } }),
+    init: () => ({ angsV: o.angs, labs, got: {}, poly: { pts: labShape(o.angs, { x: 150, y: 158, w: 228, h: 168 }), meas: true, labs, show: (i, a, L) => L.got[i] != null ? L.got[i] + '°' : '?' }, prot: { c: [456, 160], rot: 270, R: 140 } }),
     note: L => `<div class="labrow">${labs.map((x, i) => `<span class="labchip ${L.got[i] != null ? 'on' : ''}">${x} ${L.got[i] != null ? L.got[i] + '°' : '?'}</span>`).join('<b>+</b>')}<b>=</b><span class="labchip sum">${L.won ? T + '°' : Object.keys(L.got).length === n ? '?' : '…'}</span></div>`,
     kp: L => { if (Object.keys(L.got).length === n) return { title: `잰 ${labNK(n)}을 모두 더하면? <b>${labs.map(x => L.got[labs.indexOf(x)] + '°').join(' + ')}</b>` };
       const i = labKpPick(L); if (i == null) return { title: '각도기 중심을 꼭짓점에, 밑금을 한 변에 맞추면 입력할 수 있어요.', dis: true };
@@ -9336,21 +9336,38 @@ const CKS = {
 /* 각 조각을 반원(180°)·원(360°) 위에 차례로 모아, 모르는 한 각이 남은 부분을 채우는 것을 봐요 */
 const ckSec = (cx, cy, r, a0, a1, fill, stroke, dash) => { const p = a => [cx + r * Math.cos(-a * Math.PI / 180), cy + r * Math.sin(-a * Math.PI / 180)], [x0, y0] = p(a0), [x1, y1] = p(a1);
   return `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${fill}" stroke="${stroke || '#1e293b'}" stroke-width="2" ${dash ? 'stroke-dasharray="6 4"' : ''}/>`; };
-const ckFan = (t, kind, angs, total, names, q, say) => { const COL = ['#fda4af', '#93c5fd', '#86efac', '#fde68a'], n = angs.length, unk = n - 1;
+const ckFan = (t, kind, angs, total, names, q, say) => { const COL = ['#fda4af', '#93c5fd', '#86efac', '#fde68a'], DK = ['#be123c', '#1d4ed8', '#15803d', '#a16207'], n = angs.length, unk = n - 1, ans = angs[unk], pre = angs.slice(0, unk).reduce((a, b) => a + b, 0);
+  /* 주어진 각 크기대로 그린 도형 — 꼭짓점마다 호와 이름, 아는 각은 각도, 모르는 각은 ? */
+  const shapeSVG = d => { const W = 230, H = 180, pts = labShape(angs, { x: 30, y: 24, w: 170, h: 128 }); let s = `<svg viewBox="0 0 ${W} ${H}" width="230" style="max-width:100%"><polygon points="${pts.map(p => p.map(f1).join(',')).join(' ')}" fill="#fff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>`;
+    pts.forEach((_, i) => { const A = labVA(pts, i), b = A.a1 + A.deg / 2, r = A.deg < 60 ? 24 : 19, [nx, ny] = endP(A.v, b + 180, 15), tr = A.deg < 45 ? 46 : A.deg < 70 ? 38 : 32, [tx, ty] = endP(A.v, b, tr), show = i === unk ? (d.solved ? ans + '°' : '?') : angs[i] + '°';
+      s += `<path d="${secD(A.v[0], A.v[1], r, A.a1, A.a1 + A.deg)}" fill="${COL[i]}" stroke="${DK[i]}" stroke-width="1.6"/>`;
+      s += `<text x="${f1(nx)}" y="${f1(ny + 6)}" text-anchor="middle" font-size="16" font-weight="900" fill="${DK[i]}">${names[i]}</text>`;
+      s += `<text x="${f1(tx)}" y="${f1(ty + 5)}" text-anchor="middle" font-size="13" font-weight="900" fill="${i === unk && !d.solved ? '#dc2626' : '#0f172a'}" paint-order="stroke" stroke="#fff" stroke-width="3">${show}</text>`; });
+    return s + '</svg>'; };
   return { _ty: 'fan', _o: { n }, t, kind, q,
-    init: () => ({ put: [] }),
-    view: d => { const W = 300, cx = 150, cy = total === 180 ? 150 : 150, R = 120; let a0 = 0, sv = '';
+    init: () => ({ put: [], solved: false }),
+    view: d => { const cx = 150, cy = 150, R = 120; let a0 = 0, sv = '';
       sv += total === 180 ? `<path d="M30,150 A120,120 0 0 1 270,150 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>` : `<circle cx="150" cy="150" r="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>`;
-      d.put.forEach(i => { sv += ckSec(cx, cy, R, a0, a0 + angs[i], COL[i]); const m = (a0 + angs[i] / 2) * Math.PI / 180; sv += `<text x="${cx + 70 * Math.cos(-m)}" y="${cy + 70 * Math.sin(-m) + 5}" text-anchor="middle" font-weight="900" font-size="15">${names[i]} ${i === unk && d.put.length === n ? angs[i] + '°' : i === unk ? '' : angs[i] + '°'}</text>`; a0 += angs[i]; });
+      d.put.forEach(i => { sv += ckSec(cx, cy, R, a0, a0 + angs[i], COL[i]); const m = (a0 + angs[i] / 2) * Math.PI / 180; sv += `<text x="${cx + 72 * Math.cos(-m)}" y="${cy + 72 * Math.sin(-m) + 5}" text-anchor="middle" font-weight="900" font-size="15">${names[i]} ${i === unk ? (d.solved ? ans + '°' : '?') : angs[i] + '°'}</text>`; a0 += angs[i]; });
       const known = [...Array(unk).keys()].every(i => d.put.includes(i));
-      if (d.put.length < n && known && !d.put.includes(unk)) sv += ckSec(cx, cy, R, a0, total, 'none', '#dc2626', true) + `<text x="${cx + 70 * Math.cos(-(a0 + (total - a0) / 2) * Math.PI / 180)}" y="${cy + 70 * Math.sin(-(a0 + (total - a0) / 2) * Math.PI / 180) + 5}" text-anchor="middle" font-weight="900" fill="#dc2626">남은 부분</text>`;
+      if (known && !d.put.includes(unk)) sv += ckSec(cx, cy, R, a0, total, 'none', '#dc2626', true) + `<text x="${cx + 72 * Math.cos(-(a0 + (total - a0) / 2) * Math.PI / 180)}" y="${cy + 72 * Math.sin(-(a0 + (total - a0) / 2) * Math.PI / 180) + 5}" text-anchor="middle" font-weight="900" fill="#dc2626">남은 부분</text>`;
       sv += (total === 180 ? `<line x1="30" y1="150" x2="270" y2="150" stroke="#1e293b" stroke-width="3"/>` : '') + `<circle cx="150" cy="150" r="4" fill="#1e293b"/>`;
-      const shape = total === 180 ? `<svg viewBox="0 0 160 120" width="160"><polygon points="20,105 140,105 60,20" fill="#fff" stroke="#1e293b" stroke-width="2"/>${[[24, 98], [128, 98], [60, 36]].map(([x, y], i) => `<text x="${x}" y="${y}" font-size="13" font-weight="900" fill="#be123c">${names[i]}</text>`).join('')}</svg>`
-        : `<svg viewBox="0 0 160 120" width="160"><polygon points="20,105 145,100 120,25 45,15" fill="#fff" stroke="#1e293b" stroke-width="2"/>${[[24, 98], [128, 94], [112, 38], [48, 30]].map(([x, y], i) => `<text x="${x}" y="${y}" font-size="13" font-weight="900" fill="#be123c">${names[i]}</text>`).join('')}</svg>`;
-      return `<div class="ckgrid2"><div style="text-align:center">${shape}<div class="muted font-bold" style="font-size:.85rem">${angs.slice(0, unk).map((a, i) => `${names[i]} = ${a}°`).join(', ')}, ${names[unk]} = ?</div></div>
+      const all = d.put.length === n;
+      const ask = all && !d.solved ? `<div class="ckask"><div class="ckaskq">${names.join(', ')} 조각이 ${total === 180 ? '반원(180°)' : '원(360°)'}을 빈틈없이 꼭 채웠어요. <b>${names[unk]}</b>는 몇 도일까요?</div><div class="ckaskrow"><input class="ckin" type="text" inputmode="numeric" maxlength="3" placeholder="?" aria-label="${names[unk]}의 각도"><b>°</b><button class="btn btn-primary" data-ck="fanok">확인</button></div></div>` : '';
+      return `<div class="ckgrid2"><div style="text-align:center">${shapeSVG(d)}<div class="muted font-bold" style="font-size:.85rem">${angs.slice(0, unk).map((a, i) => `${names[i]} = ${a}°`).join(', ')}, ${names[unk]} = ${d.solved ? ans + '°' : '?'}</div></div>
         <div class="ckzone" data-dz="ck-semi" data-i="0" style="padding:4px"><svg viewBox="0 0 300 ${total === 180 ? 160 : 290}" width="100%" style="max-width:300px">${sv}</svg><div><small>${total === 180 ? '반원(일직선 180°)' : '원(한 바퀴 360°)'} 위에 조각을 모아요</small></div></div></div>`
-        + (d.put.length < n ? ckSrc('✋ 각 조각을 끌어 오른쪽에 모아요', angs.map((a, i) => d.put.includes(i) ? '' : ckPiece('ck-wedge', i, `<svg viewBox="0 0 70 50" width="60">${ckSec(5, 45, 40, 0, Math.min(a, 175), COL[i])}</svg><b>${names[i]} ${i === unk ? '?' : a + '°'}</b>`)).join('')) : ''); },
-    on: { 'ck-wedge:drop'(d, v, z, el, api) { if (z !== 'ck-semi' || d.put.includes(+v)) return; d.put.push(+v); try { Sound.pop(); } catch (e) {} if (d.put.length === n) api.win(say()); } } }; };
+        + (all ? ask : ckSrc(known ? `✋ 이제 <b>${names[unk]}</b> 조각을 남은 부분에 놓아 봐요` : `✋ ${names.slice(0, unk).join(', ')} 조각부터 끌어 오른쪽에 모아요`, angs.map((a, i) => d.put.includes(i) ? '' : ckPiece('ck-wedge', i, `<svg viewBox="0 0 70 50" width="60">${ckSec(5, 45, 40, 0, Math.min(a, 175), COL[i])}</svg><b>${names[i]} ${i === unk ? '?' : a + '°'}</b>`)).join(''))); },
+    on: { 'ck-wedge:drop'(d, v, z, el, api) { v = +v; if (z !== 'ck-semi' || d.put.includes(v)) return;
+        if (v === unk && d.put.length < unk) { api.say(false, `<b>${names.slice(0, unk).join(', ')}</b> 조각을 먼저 모아야 남은 부분이 보여요.`, true); return; }
+        d.put.push(v); api.clear(); try { Sound.pop(); } catch (e) {}
+        if (d.put.length === n) api.say(true, `${names[unk]} 조각이 남은 부분에 꼭 맞아요! 이제 ${names[unk]}${josa(names[unk], '이', '가')} 몇 도인지 구해 봐요.`, true); },
+      'act:fanok'(d, v, b, api) { const inp = b && b.closest('.ckask') && b.closest('.ckask').querySelector('.ckin'), x = inp ? parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10) : NaN;
+        if (!(x >= 0)) { api.say(false, '각도를 수로 써 넣어요.', true); return; }
+        if (x === ans) { d.solved = true; api.win(say()); return; }
+        if (x === pre) api.say(false, `${x}°는 ${names.slice(0, unk).join(' + ')}의 크기예요. ${total}°에서 이만큼을 빼야 남은 부분이에요.`);
+        else api.say(false, `${x}°가 아니에요. ${names.slice(0, unk).join(' + ')} = ${pre}°, ${total === 180 ? '반원' : '원'}은 ${total}°예요.`); } } }; };
+(() => { const st = document.createElement('style'); st.textContent = '.ckask{margin:10px auto 0;max-width:560px;text-align:center;padding:12px 14px;border-radius:16px;background:#fff7ed;border:3px solid #fdba74}.ckaskq{font-weight:800;font-size:1.05rem;color:#7c2d12;word-break:keep-all}.ckaskrow{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}.ckaskrow b{font-size:1.4rem}input.ckin{width:96px;font:inherit;font-weight:900;font-size:1.4rem;text-align:center;padding:8px 6px;border-radius:12px;border:3px solid #a5b4fc;background:#fff;color:#1e1b4b}input.ckin:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 4px #c7d2fe}'; document.head.appendChild(st); })();
+
 
 /* =====================================================================
    🧗 JX · 보스전 도전 2·3을 조작형 사고력 문제로 (보기 고르기 대신 직접 만들기)
@@ -11540,7 +11557,7 @@ avatar = function (key, px, pose) { return V_ALIAS[key] ? vFace(key, px, pose) :
   kpHTML = function (owner, val, dis) { if (!dis) OWN = owner; else if (OWN === owner) OWN = null;
     return `<div class="kpwrap prw ${dis ? 'dis' : ''}"><div class="kpval ${dis ? 'dis' : ''}">${val ? esc(val) : '?'}<span>°</span></div><div class="prtip">${dis ? '각도기를 먼저 바르게 대요' : '👆 각도기에서 <b>각의 다른 변이 지나는 눈금</b>을 눌러 읽어요<br><small>0에서 시작한 쪽 눈금(<span style="color:#be123c">안쪽 빨강</span> / <span style="color:#0c4a6e">바깥쪽 파랑</span>)을 골라요</small>'}</div><button class="kpb ok prok" data-an="kp" data-v="${owner}:ok" ${dis || !val ? 'disabled' : ''}>✔ 이 값으로 기록</button></div><div class="kpclassic" data-own="${owner}">${_kp(owner, val, dis)}</div>`; };
   /* 각도기로 재는 때만 눈금 읽기, 계산·어림 칸은 원래 자판 */
-  const mode = () => document.querySelectorAll('.kpclassic').forEach(c => { const box = c.closest('.svsl-tc') || document, prot = !!box.querySelector('g.prot[data-c]'), ctx = (c.parentElement && c.parentElement.textContent || '') + ' ' + ((c.parentElement && c.parentElement.previousElementSibling && c.parentElement.previousElementSibling.textContent) || ''), meas = prot && /각도기|잰|재어|읽/.test(ctx) && !/더하|합|빼|차|어림|\?\)은|나머지/.test(ctx), pr = c.previousElementSibling;
+  const mode = () => document.querySelectorAll('.kpclassic').forEach(c => { const box = c.closest('.svsl-tc') || document, prot = !!box.querySelector('g.prot[data-c]'), ctx = (c.parentElement && c.parentElement.textContent || '') + ' ' + ((c.parentElement && c.parentElement.previousElementSibling && c.parentElement.previousElementSibling.textContent) || ''), allGot = c.dataset.own === 'lab' && typeof LB !== 'undefined' && LB && LB.got && LB.angsV && Object.keys(LB.got).length >= LB.angsV.length, meas = !allGot && prot && /각도기|잰|재어|읽/.test(ctx) && !/더하|합|빼|차|어림|\?\)은|나머지/.test(ctx), pr = c.previousElementSibling;
     c.style.display = meas ? 'none' : ''; if (pr && pr.classList.contains('prw')) pr.style.display = meas ? '' : 'none'; if (!meas && OWN === c.dataset.own) OWN = null; else if (meas && !pr.classList.contains('dis')) OWN = c.dataset.own; });
   try { new MutationObserver(() => { clearTimeout(mode.t); mode.t = setTimeout(mode, 20); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   const hit = e => { if (!OWN || !KP[OWN]) return; const svg = e.target.closest && e.target.closest('svg'); if (!svg) return; const g = svg.querySelector('g.prot[data-c]'); if (!g) return;
